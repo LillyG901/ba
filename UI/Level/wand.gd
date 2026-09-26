@@ -52,6 +52,6 @@ func lose():
 		var display = get_node("/root/WinScreen/Label")
 		display.text = "You lost!"
 		var assignment_display = get_node("/root/WinScreen/Sat_assignment")
-		assignment_display.text = "A proper spell could have looked like this:\n" + SatSolver.SAT_assignment
+		assignment_display.text = "A successful spell could have looked like this:\n" + SatSolver.SAT_assignment
 		#remove points/coins
 		GlobalVars.pointTotal -= 10

@@ -11,3 +11,11 @@ script = ExtResource("2_or1st")
 mob_scene = ExtResource("3_l47jw")
 
 [node name="LevelBase" parent="." unique_id=67434288 groups=["RuneSet"] instance=ExtResource("1_l47jw")]
+custom_minimum_size = Vector2(100, 100)
+anchors_preset = 0
+anchor_right = 0.0
+anchor_bottom = 0.0
+offset_right = 1158.0
+offset_bottom = 651.0
+grow_horizontal = 1
+grow_vertical = 1

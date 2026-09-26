@@ -394,10 +394,8 @@ script = ExtResource("8_um1pq")
 
 [node name="progress" type="Label" parent="ProgressBar" unique_id=1239393427]
 layout_mode = 0
-offset_left = 2.0
-offset_top = 2.0
 offset_right = 345.0
-offset_bottom = 31.0
+offset_bottom = 33.0
 theme_override_font_sizes/font_size = 20
 text = "text"
 horizontal_alignment = 1

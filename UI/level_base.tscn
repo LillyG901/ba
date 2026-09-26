@@ -17,47 +17,6 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 
-[node name="AspectRatioContainer" type="AspectRatioContainer" parent="." unique_id=603347687]
-layout_mode = 0
-offset_right = 40.0
-offset_bottom = 40.0
-
-[node name="Control" type="Control" parent="AspectRatioContainer" unique_id=1925185698]
-layout_mode = 2
-
-[node name="Ui" parent="AspectRatioContainer/Control" unique_id=833556461 instance=ExtResource("1_c57mx")]
-custom_minimum_size = Vector2(0, 470)
-layout_mode = 0
-anchors_preset = 0
-anchor_right = 0.0
-anchor_bottom = 0.0
-offset_right = 1155.0
-offset_bottom = 650.0
-grow_horizontal = 1
-grow_vertical = 1
-
-[node name="VSplitContainer" type="VSplitContainer" parent="AspectRatioContainer/Control" unique_id=180071259]
-layout_mode = 0
-offset_right = 1160.0
-offset_bottom = 650.0
-mouse_filter = 2
-theme_override_constants/separation = 30
-theme_override_constants/minimum_grab_thickness = 15
-theme_override_constants/autohide = 0
-split_offsets = PackedInt32Array(510)
-split_offset = 510
-script = ExtResource("2_agmiq")
-
-[node name="PanelContainer" type="PanelContainer" parent="AspectRatioContainer/Control/VSplitContainer" unique_id=1595107299]
-material = SubResource("CanvasItemMaterial_67u08")
-custom_minimum_size = Vector2(0, 100)
-layout_mode = 2
-mouse_filter = 2
-
-[node name="Notepad" parent="AspectRatioContainer/Control/VSplitContainer" unique_id=424719424 instance=ExtResource("2_ctdcu")]
-layout_mode = 2
-size_flags_vertical = 3
-
 [node name="Timer" type="RichTextLabel" parent="." unique_id=531402627]
 layout_mode = 0
 offset_right = 1150.0
@@ -69,5 +28,31 @@ text = "!Timer:
 horizontal_alignment = 2
 script = ExtResource("3_e5hld")
 
-[connection signal="ui_lvl_end" from="AspectRatioContainer/Control/Ui" to="AspectRatioContainer/Control/VSplitContainer" method="_on_ui_lvl_end"]
-[connection signal="ui_lvl_end" from="AspectRatioContainer/Control/Ui" to="Timer" method="_on_ui_lvl_end"]
+[node name="Ui" parent="." unique_id=833556461 instance=ExtResource("1_c57mx")]
+custom_minimum_size = Vector2(0, 470)
+layout_mode = 1
+
+[node name="VSplitContainer" type="VSplitContainer" parent="." unique_id=180071259]
+layout_mode = 0
+offset_right = 1155.0
+offset_bottom = 650.0
+mouse_filter = 2
+theme_override_constants/separation = 30
+theme_override_constants/minimum_grab_thickness = 15
+theme_override_constants/autohide = 0
+split_offsets = PackedInt32Array(510)
+split_offset = 510
+script = ExtResource("2_agmiq")
+
+[node name="PanelContainer" type="PanelContainer" parent="VSplitContainer" unique_id=1595107299]
+material = SubResource("CanvasItemMaterial_67u08")
+custom_minimum_size = Vector2(0, 100)
+layout_mode = 2
+mouse_filter = 2
+
+[node name="Notepad" parent="VSplitContainer" unique_id=424719424 instance=ExtResource("2_ctdcu")]
+layout_mode = 2
+size_flags_vertical = 3
+
+[connection signal="ui_lvl_end" from="Ui" to="Timer" method="_on_ui_lvl_end"]
+[connection signal="ui_lvl_end" from="Ui" to="VSplitContainer" method="_on_ui_lvl_end"]

@@ -6,6 +6,7 @@ func _pressed() -> void:
 
 
 func start_level(curLevel: int):
+	SaveLoad.save()
 	GlobalVars.reset_vars()
 
 	# set up vars for correct level (think of metric for difficulty)

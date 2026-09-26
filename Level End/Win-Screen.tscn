@@ -2,14 +2,50 @@
 
 [ext_resource type="Script" uid="uid://flc2woeltpx5" path="res://Level End/belegung.gd" id="1_gxyso"]
 [ext_resource type="Script" uid="uid://bps4nrpdi6d35" path="res://Level End/main_menu_button.gd" id="2_g4qnf"]
+[ext_resource type="Texture2D" uid="uid://b32ta3470yoqf" path="res://Assets/Play_Button_def.png" id="2_mrncm"]
 [ext_resource type="Script" uid="uid://q3ipsod3sqea" path="res://UI/Homescreen/quit.gd" id="3_dcqpy"]
+[ext_resource type="Texture2D" uid="uid://c0svt35ey43fy" path="res://Assets/Play_Button_pres.png" id="3_hg22b"]
+[ext_resource type="Texture2D" uid="uid://0i3j6akw6624" path="res://Assets/Play_Button_hov.png" id="4_37jrd"]
 [ext_resource type="Script" uid="uid://cphl4fpwyr1c8" path="res://UI/Homescreen/start_level.gd" id="4_x1lge"]
 [ext_resource type="Script" uid="uid://7fm4hy1c16mv" path="res://Level End/points_gained_lost.gd" id="5_dcqpy"]
+[ext_resource type="Texture2D" uid="uid://c0c4sngkg5afy" path="res://Assets/Home_Button_def.png" id="6_f715y"]
+[ext_resource type="Texture2D" uid="uid://bw7xm4vep3bri" path="res://Assets/Home_Button_pres.png" id="7_ivif1"]
+[ext_resource type="Texture2D" uid="uid://cx1ydbm6crjne" path="res://Assets/Home_Button_hov.png" id="8_pml03"]
+[ext_resource type="Texture2D" uid="uid://bqtrr5j23haqv" path="res://Assets/Quit_Button_def.png" id="10_t2218"]
+[ext_resource type="Texture2D" uid="uid://d28dpchqvgstg" path="res://Assets/Quit_Button_pres.png" id="11_un6ep"]
+[ext_resource type="Texture2D" uid="uid://bmwxmojpurcl3" path="res://Assets/Quit_Button_hov.png" id="12_h17l6"]
 
 [sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_67u08"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_x1lge"]
 bg_color = Color(0.17283267, 0.17283267, 0.17283258, 1)
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_weymq"]
+texture = ExtResource("2_mrncm")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_bpxrm"]
+texture = ExtResource("3_hg22b")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_rtxin"]
+texture = ExtResource("4_37jrd")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_0r7gx"]
+texture = ExtResource("6_f715y")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_3u61f"]
+texture = ExtResource("7_ivif1")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_2xfkr"]
+texture = ExtResource("8_pml03")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_2upm5"]
+texture = ExtResource("10_t2218")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_vd356"]
+texture = ExtResource("11_un6ep")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_utd84"]
+texture = ExtResource("12_h17l6")
 
 [node name="WinScreen" type="Node2D" unique_id=1642958739]
 
@@ -48,30 +84,37 @@ offset_top = 339.0
 offset_right = 402.0
 offset_bottom = 644.0
 
-[node name="VBoxContainer" type="VBoxContainer" parent="CenterContainer" unique_id=2023343283]
+[node name="HBoxContainer" type="HBoxContainer" parent="CenterContainer" unique_id=626478898]
 layout_mode = 2
-theme_override_constants/separation = 15
+theme_override_constants/separation = 30
 
-[node name="Next" type="Button" parent="CenterContainer/VBoxContainer" unique_id=179752100]
-custom_minimum_size = Vector2(204, 78)
+[node name="Next" type="Button" parent="CenterContainer/HBoxContainer" unique_id=179752100]
+custom_minimum_size = Vector2(96, 96)
 layout_mode = 2
 theme_override_font_sizes/font_size = 28
-text = "Next Round"
+theme_override_styles/normal = SubResource("StyleBoxTexture_weymq")
+theme_override_styles/pressed = SubResource("StyleBoxTexture_bpxrm")
+theme_override_styles/hover = SubResource("StyleBoxTexture_rtxin")
 script = ExtResource("4_x1lge")
 
-[node name="Main Menu" type="Button" parent="CenterContainer/VBoxContainer" unique_id=39727204]
-custom_minimum_size = Vector2(204, 78)
+[node name="Main Menu" type="Button" parent="CenterContainer/HBoxContainer" unique_id=39727204]
+custom_minimum_size = Vector2(96, 96)
 layout_mode = 2
 theme_override_font_sizes/font_size = 28
-text = "Main Menu"
+theme_override_styles/normal = SubResource("StyleBoxTexture_0r7gx")
+theme_override_styles/pressed = SubResource("StyleBoxTexture_3u61f")
+theme_override_styles/hover = SubResource("StyleBoxTexture_2xfkr")
+text = "
+"
 script = ExtResource("2_g4qnf")
 
-[node name="Qui" type="Button" parent="CenterContainer/VBoxContainer" unique_id=1367066672]
-custom_minimum_size = Vector2(204, 78)
+[node name="Qui" type="Button" parent="CenterContainer/HBoxContainer" unique_id=1367066672]
+custom_minimum_size = Vector2(96, 96)
 layout_mode = 2
 theme_override_font_sizes/font_size = 28
-text = "Quit
-"
+theme_override_styles/normal = SubResource("StyleBoxTexture_2upm5")
+theme_override_styles/pressed = SubResource("StyleBoxTexture_vd356")
+theme_override_styles/hover = SubResource("StyleBoxTexture_utd84")
 script = ExtResource("3_dcqpy")
 
 [node name="Sat_assignment" type="Label" parent="." unique_id=2049618000]

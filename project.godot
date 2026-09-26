@@ -25,6 +25,10 @@ GlobalVars="*uid://c82t40jdo07by"
 SatSolver="*uid://dgi6mdni8h50e"
 SaveLoad="*uid://csjywd27tlktf"
 
+[display]
+
+window/stretch/mode="canvas_items"
+
 [file_customization]
 
 folder_colors={
