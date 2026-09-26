@@ -1,0 +1,204 @@
+[gd_scene format=3 uid="uid://bh8t6t5g1moal"]
+
+[ext_resource type="Script" uid="uid://b10mgrnx4vren" path="res://Monster/monster.gd" id="1_qheve"]
+[ext_resource type="Script" uid="uid://da7vfjb0cwdp2" path="res://Monster/Animation_Player.gd" id="2_h3emb"]
+[ext_resource type="Texture2D" uid="uid://dnfph3qg6pihc" path="res://Assets/Schleim_grey.png" id="3_2t8d6"]
+[ext_resource type="Script" uid="uid://brspnlb7mjlve" path="res://Monster/Sprite_Color.gd" id="4_2t8d6"]
+[ext_resource type="Texture2D" uid="uid://cwhfsnhhdg2ys" path="res://Assets/Schleim_Augen.png" id="5_3tcyu"]
+[ext_resource type="Texture2D" uid="uid://bnncroxfc1qrb" path="res://Assets/Schleim_death.png" id="6_3tcyu"]
+
+[sub_resource type="Animation" id="Animation_h3emb"]
+length = 0.001
+step = 0.1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Slime/Sprite2D:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(),
+"transitions": PackedFloat32Array(),
+"update": 1,
+"values": []
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Slime/Sprite2D/Sprite2D2:frame")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [0]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("Slime/dead:frame")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [0]
+}
+
+[sub_resource type="Animation" id="Animation_fd35i"]
+resource_name = "death"
+length = 0.8
+step = 0.1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Slime/dead:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.1, 0.2, 0.3, 0.4, 0.5, 0.6, 0.7),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1),
+"update": 1,
+"values": [0, 1, 2, 3, 4, 5, 6, 7]
+}
+
+[sub_resource type="Animation" id="Animation_3tcyu"]
+resource_name = "sclera"
+step = 0.1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Slime/Sprite2D/Sprite2D2:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.1, 0.2, 0.3, 0.4, 0.5, 0.6),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1),
+"update": 1,
+"values": [0, 1, 2, 3, 4, 5, 6]
+}
+
+[sub_resource type="Animation" id="Animation_2t8d6"]
+resource_name = "slime_wobble"
+length = 0.8
+loop_mode = 1
+step = 0.1
+
+[sub_resource type="Animation" id="Animation_mqjb0"]
+resource_name = "slime_wobblr"
+length = 0.8
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Slime/Sprite2D:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.1, 0.2, 0.3, 0.4, 0.5, 0.6, 0.7),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1),
+"update": 1,
+"values": [0, 1, 2, 3, 4, 5, 5, 7]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_2t8d6"]
+_data = {
+&"RESET": SubResource("Animation_h3emb"),
+&"death": SubResource("Animation_fd35i"),
+&"sclera": SubResource("Animation_3tcyu"),
+&"slime_wobble": SubResource("Animation_2t8d6"),
+&"slime_wobblr": SubResource("Animation_mqjb0")
+}
+
+[sub_resource type="Animation" id="Animation_j8or5"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite2D/Sprite2D2:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [0]
+}
+
+[sub_resource type="Animation" id="Animation_d4w5c"]
+resource_name = "sclera"
+length = 0.8
+loop_mode = 1
+step = 0.1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite2D/Sprite2D2:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.1, 0.2, 0.3, 0.4, 0.5, 0.6, 0.7),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1),
+"update": 1,
+"values": [0, 1, 2, 3, 4, 5, 6, 7]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_fd35i"]
+_data = {
+&"RESET": SubResource("Animation_j8or5"),
+&"sclera": SubResource("Animation_d4w5c")
+}
+
+[node name="Monster" type="Node2D" unique_id=1843619076 node_paths=PackedStringArray("dead_slime", "alive_slime")]
+script = ExtResource("1_qheve")
+dead_slime = NodePath("Slime/dead")
+alive_slime = NodePath("Slime/Sprite2D")
+
+[node name="Slime" type="CharacterBody2D" parent="." unique_id=976024060]
+script = ExtResource("2_h3emb")
+
+[node name="Sprite2D" type="Sprite2D" parent="Slime" unique_id=1020878245]
+texture_filter = 1
+position = Vector2(470, 90)
+scale = Vector2(4.7, 4.7)
+texture = ExtResource("3_2t8d6")
+hframes = 8
+script = ExtResource("4_2t8d6")
+
+[node name="Sprite2D2" type="Sprite2D" parent="Slime/Sprite2D" unique_id=989808067]
+texture_filter = 1
+texture = ExtResource("5_3tcyu")
+hframes = 8
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="Slime" unique_id=278684398]
+root_node = NodePath("../..")
+libraries/ = SubResource("AnimationLibrary_2t8d6")
+
+[node name="AnimationPlayer2" type="AnimationPlayer" parent="Slime" unique_id=1450818402]
+libraries/ = SubResource("AnimationLibrary_fd35i")
+
+[node name="dead" type="Sprite2D" parent="Slime" unique_id=939886119]
+visible = false
+texture_filter = 1
+position = Vector2(470, 90)
+scale = Vector2(4.7, 4.7)
+texture = ExtResource("6_3tcyu")
+hframes = 8
+
+[node name="MonsterSprite" type="Sprite2D" parent="." unique_id=191399550]
+position = Vector2(470, 90)
+
+[node name="Runes" type="RichTextLabel" parent="MonsterSprite" unique_id=973456270]
+offset_left = -62.0
+offset_top = 11.0
+offset_right = 63.0
+offset_bottom = 61.0
+theme_override_colors/default_color = Color(1, 1, 1, 1)
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/normal_font_size = 26
+bbcode_enabled = true
+text = "~A ~B ~C"
+horizontal_alignment = 1
+vertical_alignment = 1

@@ -1,0 +1,94 @@
+[gd_scene format=3 uid="uid://c76d0i43wkbo2"]
+
+[ext_resource type="Script" uid="uid://flc2woeltpx5" path="res://Level End/belegung.gd" id="1_gxyso"]
+[ext_resource type="Script" uid="uid://bps4nrpdi6d35" path="res://Level End/main_menu_button.gd" id="2_g4qnf"]
+[ext_resource type="Script" uid="uid://q3ipsod3sqea" path="res://UI/Homescreen/quit.gd" id="3_dcqpy"]
+[ext_resource type="Script" uid="uid://cphl4fpwyr1c8" path="res://UI/Homescreen/start_level.gd" id="4_x1lge"]
+[ext_resource type="Script" uid="uid://7fm4hy1c16mv" path="res://Level End/points_gained_lost.gd" id="5_dcqpy"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_67u08"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_x1lge"]
+bg_color = Color(0.17283267, 0.17283267, 0.17283258, 1)
+
+[node name="WinScreen" type="Node2D" unique_id=1642958739]
+
+[node name="Panel2" type="Panel" parent="." unique_id=591241133]
+offset_right = 1159.0
+offset_bottom = 649.0
+theme_override_styles/panel = SubResource("StyleBoxEmpty_67u08")
+
+[node name="Panel" type="Panel" parent="." unique_id=914986610]
+offset_right = 400.0
+offset_bottom = 648.0
+theme_override_styles/panel = SubResource("StyleBoxFlat_x1lge")
+
+[node name="Label" type="Label" parent="." unique_id=1513987020]
+offset_right = 399.0
+offset_bottom = 223.0
+theme_override_font_sizes/font_size = 80
+text = "You won!
+"
+horizontal_alignment = 1
+
+[node name="Belegung" type="Label" parent="." unique_id=1204942361]
+custom_minimum_size = Vector2(1, 0)
+offset_top = 137.0
+offset_right = 397.0
+offset_bottom = 352.0
+theme_override_font_sizes/font_size = 40
+text = "Your spell: 
+"
+horizontal_alignment = 1
+autowrap_mode = 2
+script = ExtResource("1_gxyso")
+
+[node name="CenterContainer" type="CenterContainer" parent="." unique_id=1760984344]
+offset_top = 339.0
+offset_right = 402.0
+offset_bottom = 644.0
+
+[node name="VBoxContainer" type="VBoxContainer" parent="CenterContainer" unique_id=2023343283]
+layout_mode = 2
+theme_override_constants/separation = 15
+
+[node name="Next" type="Button" parent="CenterContainer/VBoxContainer" unique_id=179752100]
+custom_minimum_size = Vector2(204, 78)
+layout_mode = 2
+theme_override_font_sizes/font_size = 28
+text = "Next Round"
+script = ExtResource("4_x1lge")
+
+[node name="Main Menu" type="Button" parent="CenterContainer/VBoxContainer" unique_id=39727204]
+custom_minimum_size = Vector2(204, 78)
+layout_mode = 2
+theme_override_font_sizes/font_size = 28
+text = "Main Menu"
+script = ExtResource("2_g4qnf")
+
+[node name="Qui" type="Button" parent="CenterContainer/VBoxContainer" unique_id=1367066672]
+custom_minimum_size = Vector2(204, 78)
+layout_mode = 2
+theme_override_font_sizes/font_size = 28
+text = "Quit
+"
+script = ExtResource("3_dcqpy")
+
+[node name="Sat_assignment" type="Label" parent="." unique_id=2049618000]
+custom_minimum_size = Vector2(1, 1)
+offset_left = 422.0
+offset_top = 541.0
+offset_right = 1115.0
+offset_bottom = 627.0
+theme_override_font_sizes/font_size = 25
+text = "Hello"
+horizontal_alignment = 1
+autowrap_mode = 2
+
+[node name="Points_gained_lost" type="Label" parent="." unique_id=1695497597]
+offset_left = 38.0
+offset_top = 111.0
+offset_right = 348.0
+offset_bottom = 134.0
+horizontal_alignment = 1
+script = ExtResource("5_dcqpy")

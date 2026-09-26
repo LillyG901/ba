@@ -1,0 +1,429 @@
+[gd_scene format=3 uid="uid://dbly2tht6fyic"]
+
+[ext_resource type="Script" uid="uid://d0d1tm1vi25uq" path="res://UI/Level/wand.gd" id="1_8q3qi"]
+[ext_resource type="Script" uid="uid://b1htksko08oka" path="res://UI/Level/button.gd" id="1_8vfpr"]
+[ext_resource type="Script" uid="uid://bc24cifkveoad" path="res://UI/Level/UI.gd" id="1_um1pq"]
+[ext_resource type="PackedScene" uid="uid://c76d0i43wkbo2" path="res://Level End/Win-Screen.tscn" id="2_p01ln"]
+[ext_resource type="Texture2D" uid="uid://bsa1f11m53qo3" path="res://Assets/Wand_Button_hov.png" id="2_yjt7i"]
+[ext_resource type="Texture2D" uid="uid://cdh31ill0grpl" path="res://Assets/Wand_Button_def.png" id="3_70bp7"]
+[ext_resource type="Texture2D" uid="uid://br3jn7v6kkfq2" path="res://Assets/Wand_Button_pre.png" id="4_321o5"]
+[ext_resource type="Script" uid="uid://bps4nrpdi6d35" path="res://Level End/main_menu_button.gd" id="4_kshp3"]
+[ext_resource type="Script" uid="uid://q3ipsod3sqea" path="res://UI/Homescreen/quit.gd" id="5_xg0rp"]
+[ext_resource type="Script" uid="uid://cphl4fpwyr1c8" path="res://UI/Homescreen/start_level.gd" id="6_j3a01"]
+[ext_resource type="Script" uid="uid://baaqal30x2hgd" path="res://UI/level_display.gd" id="6_nj1pm"]
+[ext_resource type="Script" uid="uid://ci4i0a8whgfuj" path="res://UI/coin_display.gd" id="7_xdi35"]
+[ext_resource type="Script" uid="uid://dhcpdxc27swoy" path="res://UI/level_progress_bar.gd" id="8_um1pq"]
+[ext_resource type="Script" uid="uid://05asyt5o08gn" path="res://UI/progress_label.gd" id="9_dk2es"]
+[ext_resource type="Theme" uid="uid://b7xes480rthow" path="res://Themes/runebuttontheme.tres" id="10_70bp7"]
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_321o5"]
+texture = ExtResource("2_yjt7i")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_70bp7"]
+texture = ExtResource("3_70bp7")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_yjt7i"]
+texture = ExtResource("4_321o5")
+
+[sub_resource type="Theme" id="Theme_j3a01"]
+Button/styles/hover = SubResource("StyleBoxTexture_321o5")
+Button/styles/normal = SubResource("StyleBoxTexture_70bp7")
+Button/styles/pressed = SubResource("StyleBoxTexture_yjt7i")
+
+[sub_resource type="PackedScene" id="PackedScene_yjt7i"]
+_bundled = {
+"conn_count": 0,
+"conns": PackedInt32Array(),
+"editable_instances": [],
+"id_paths": [],
+"names": PackedStringArray("LossScreen", "Node2D", "Label", "offset_right", "offset_bottom", "theme_override_font_sizes/font_size", "text", "horizontal_alignment", "vertical_alignment", "Main Menu", "offset_left", "offset_top", "script", "Button", "Qui", "Next"),
+"node_count": 5,
+"node_ids": PackedInt32Array(1125136950, 1538027490, 46923930, 105354705, 1611694679),
+"node_paths": [],
+"nodes": PackedInt32Array(-1, -1, 1, 0, -1, 0, 0, 0, 0, 2, 2, -1, 6, 3, 0, 4, 1, 5, 2, 6, 3, 7, 4, 8, 4, 0, 0, 0, 13, 9, -1, 7, 10, 5, 11, 6, 3, 7, 4, 8, 5, 9, 6, 10, 12, 11, 0, 0, 0, 13, 14, -1, 7, 10, 12, 11, 6, 3, 13, 4, 8, 5, 9, 6, 14, 12, 15, 0, 0, 0, 13, 15, -1, 7, 10, 16, 11, 6, 3, 17, 4, 8, 5, 9, 6, 18, 12, 19, 0),
+"variants": [1155.0, 647.0, 200, "You lost.", 1, 478.0, 446.0, 682.0, 524.0, 28, "Main Menu", ExtResource("4_kshp3"), 706.0, 910.0, "Quit
+", ExtResource("5_xg0rp"), 251.0, 455.0, "Next Round", ExtResource("6_j3a01")],
+"version": 3
+}
+
+[node name="Ui" type="Control" unique_id=2140894698]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+script = ExtResource("1_um1pq")
+
+[node name="Background" type="PanelContainer" parent="." unique_id=957991216]
+custom_minimum_size = Vector2(0, 500)
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_right = -765.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="CenterContainer" type="CenterContainer" parent="Background" unique_id=1324670786]
+layout_mode = 2
+
+[node name="VBoxContainer" type="VBoxContainer" parent="Background/CenterContainer" unique_id=12691308]
+layout_mode = 2
+
+[node name="display" type="MarginContainer" parent="Background/CenterContainer/VBoxContainer" unique_id=1715974828]
+layout_mode = 2
+theme_override_constants/margin_left = 10
+theme_override_constants/margin_top = 30
+theme_override_constants/margin_bottom = 30
+
+[node name="HBoxContainer" type="HBoxContainer" parent="Background/CenterContainer/VBoxContainer/display" unique_id=1013744028]
+layout_mode = 2
+
+[node name="Display" type="ColorRect" parent="Background/CenterContainer/VBoxContainer/display/HBoxContainer" unique_id=8464908]
+custom_minimum_size = Vector2(230, 80)
+layout_mode = 2
+size_flags_vertical = 3
+size_flags_stretch_ratio = 0.0
+
+[node name="Input" type="Label" parent="Background/CenterContainer/VBoxContainer/display/HBoxContainer/Display" unique_id=2054284949]
+custom_minimum_size = Vector2(1, 0)
+layout_mode = 0
+offset_right = 230.0
+offset_bottom = 90.0
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/font_size = 29
+horizontal_alignment = 1
+autowrap_mode = 2
+
+[node name="send" type="MarginContainer" parent="Background/CenterContainer/VBoxContainer/display/HBoxContainer" unique_id=2104414079]
+layout_mode = 2
+size_flags_stretch_ratio = 0.0
+theme_override_constants/margin_left = 20
+
+[node name="Wand" type="Button" parent="Background/CenterContainer/VBoxContainer/display/HBoxContainer/send" unique_id=452122521 node_paths=PackedStringArray("input")]
+custom_minimum_size = Vector2(90, 90)
+layout_mode = 2
+theme = SubResource("Theme_j3a01")
+theme_override_font_sizes/font_size = 36
+icon_alignment = 1
+script = ExtResource("1_8q3qi")
+input = NodePath("../../Display/Input")
+win_scene = ExtResource("2_p01ln")
+lose_scene = SubResource("PackedScene_yjt7i")
+
+[node name="CenterContainer" type="CenterContainer" parent="Background/CenterContainer/VBoxContainer" unique_id=665818410]
+layout_mode = 2
+
+[node name="GridContainer" type="GridContainer" parent="Background/CenterContainer/VBoxContainer/CenterContainer" unique_id=1347065116]
+layout_mode = 2
+theme_override_constants/h_separation = 25
+theme_override_constants/v_separation = 10
+columns = 3
+
+[node name="A" type="SplitContainer" parent="Background/CenterContainer/VBoxContainer/CenterContainer/GridContainer" unique_id=1211649462 groups=["Buttons"]]
+layout_mode = 2
+
+[node name="Button" type="Button" parent="Background/CenterContainer/VBoxContainer/CenterContainer/GridContainer/A" unique_id=130172242 node_paths=PackedStringArray("opposite", "input")]
+custom_minimum_size = Vector2(40, 0)
+layout_mode = 2
+theme = ExtResource("10_70bp7")
+text = "ᚠ"
+script = ExtResource("1_8vfpr")
+opposite = NodePath("../Button2")
+input = NodePath("../../../../display/HBoxContainer/Display/Input")
+
+[node name="Button2" type="Button" parent="Background/CenterContainer/VBoxContainer/CenterContainer/GridContainer/A" unique_id=58623395 node_paths=PackedStringArray("opposite", "input")]
+custom_minimum_size = Vector2(40, 0)
+layout_mode = 2
+theme = ExtResource("10_70bp7")
+text = "ᛵᚠ"
+script = ExtResource("1_8vfpr")
+opposite = NodePath("../Button")
+input = NodePath("../../../../display/HBoxContainer/Display/Input")
+
+[node name="B" type="SplitContainer" parent="Background/CenterContainer/VBoxContainer/CenterContainer/GridContainer" unique_id=186875508 groups=["Buttons"]]
+layout_mode = 2
+
+[node name="Button" type="Button" parent="Background/CenterContainer/VBoxContainer/CenterContainer/GridContainer/B" unique_id=598989280 node_paths=PackedStringArray("opposite", "input")]
+custom_minimum_size = Vector2(40, 0)
+layout_mode = 2
+theme = ExtResource("10_70bp7")
+text = "ᚣ"
+script = ExtResource("1_8vfpr")
+opposite = NodePath("../Button2")
+input = NodePath("../../../../display/HBoxContainer/Display/Input")
+
+[node name="Button2" type="Button" parent="Background/CenterContainer/VBoxContainer/CenterContainer/GridContainer/B" unique_id=2086359478 node_paths=PackedStringArray("opposite", "input")]
+custom_minimum_size = Vector2(40, 0)
+layout_mode = 2
+theme = ExtResource("10_70bp7")
+text = "ᛵᚣ"
+script = ExtResource("1_8vfpr")
+opposite = NodePath("../Button")
+input = NodePath("../../../../display/HBoxContainer/Display/Input")
+
+[node name="C" type="SplitContainer" parent="Background/CenterContainer/VBoxContainer/CenterContainer/GridContainer" unique_id=1832916943 groups=["Buttons"]]
+layout_mode = 2
+
+[node name="Button" type="Button" parent="Background/CenterContainer/VBoxContainer/CenterContainer/GridContainer/C" unique_id=1568005199 node_paths=PackedStringArray("opposite", "input")]
+custom_minimum_size = Vector2(40, 0)
+layout_mode = 2
+theme = ExtResource("10_70bp7")
+text = "ᚭ"
+script = ExtResource("1_8vfpr")
+opposite = NodePath("../Button2")
+input = NodePath("../../../../display/HBoxContainer/Display/Input")
+
+[node name="Button2" type="Button" parent="Background/CenterContainer/VBoxContainer/CenterContainer/GridContainer/C" unique_id=1688053793 node_paths=PackedStringArray("opposite", "input")]
+custom_minimum_size = Vector2(40, 0)
+layout_mode = 2
+theme = ExtResource("10_70bp7")
+text = "ᛵᚭ"
+script = ExtResource("1_8vfpr")
+opposite = NodePath("../Button")
+input = NodePath("../../../../display/HBoxContainer/Display/Input")
+
+[node name="D" type="SplitContainer" parent="Background/CenterContainer/VBoxContainer/CenterContainer/GridContainer" unique_id=806438254 groups=["Buttons"]]
+layout_mode = 2
+
+[node name="Button" type="Button" parent="Background/CenterContainer/VBoxContainer/CenterContainer/GridContainer/D" unique_id=1420674075 node_paths=PackedStringArray("opposite", "input")]
+custom_minimum_size = Vector2(40, 0)
+layout_mode = 2
+theme = ExtResource("10_70bp7")
+text = "ᚱ"
+script = ExtResource("1_8vfpr")
+opposite = NodePath("../Button2")
+input = NodePath("../../../../display/HBoxContainer/Display/Input")
+
+[node name="Button2" type="Button" parent="Background/CenterContainer/VBoxContainer/CenterContainer/GridContainer/D" unique_id=1290744106 node_paths=PackedStringArray("opposite", "input")]
+custom_minimum_size = Vector2(40, 0)
+layout_mode = 2
+theme = ExtResource("10_70bp7")
+text = "ᛵᚱ"
+script = ExtResource("1_8vfpr")
+opposite = NodePath("../Button")
+input = NodePath("../../../../display/HBoxContainer/Display/Input")
+
+[node name="E" type="SplitContainer" parent="Background/CenterContainer/VBoxContainer/CenterContainer/GridContainer" unique_id=740137279 groups=["Buttons"]]
+layout_mode = 2
+
+[node name="Button" type="Button" parent="Background/CenterContainer/VBoxContainer/CenterContainer/GridContainer/E" unique_id=1632070062 node_paths=PackedStringArray("opposite", "input")]
+custom_minimum_size = Vector2(40, 0)
+layout_mode = 2
+theme = ExtResource("10_70bp7")
+text = "ᚻ"
+script = ExtResource("1_8vfpr")
+opposite = NodePath("../Button2")
+input = NodePath("../../../../display/HBoxContainer/Display/Input")
+
+[node name="Button2" type="Button" parent="Background/CenterContainer/VBoxContainer/CenterContainer/GridContainer/E" unique_id=1035443931 node_paths=PackedStringArray("opposite", "input")]
+custom_minimum_size = Vector2(40, 0)
+layout_mode = 2
+theme = ExtResource("10_70bp7")
+text = "ᛵᚻ"
+script = ExtResource("1_8vfpr")
+opposite = NodePath("../Button")
+input = NodePath("../../../../display/HBoxContainer/Display/Input")
+
+[node name="F" type="SplitContainer" parent="Background/CenterContainer/VBoxContainer/CenterContainer/GridContainer" unique_id=1486917107 groups=["Buttons"]]
+layout_mode = 2
+
+[node name="Button" type="Button" parent="Background/CenterContainer/VBoxContainer/CenterContainer/GridContainer/F" unique_id=723041976 node_paths=PackedStringArray("opposite", "input")]
+custom_minimum_size = Vector2(40, 0)
+layout_mode = 2
+theme = ExtResource("10_70bp7")
+text = "ᛃ"
+script = ExtResource("1_8vfpr")
+opposite = NodePath("../Button2")
+input = NodePath("../../../../display/HBoxContainer/Display/Input")
+
+[node name="Button2" type="Button" parent="Background/CenterContainer/VBoxContainer/CenterContainer/GridContainer/F" unique_id=279575659 node_paths=PackedStringArray("opposite", "input")]
+custom_minimum_size = Vector2(40, 0)
+layout_mode = 2
+theme = ExtResource("10_70bp7")
+text = "ᛵᛃ"
+script = ExtResource("1_8vfpr")
+opposite = NodePath("../Button")
+input = NodePath("../../../../display/HBoxContainer/Display/Input")
+
+[node name="G" type="SplitContainer" parent="Background/CenterContainer/VBoxContainer/CenterContainer/GridContainer" unique_id=490947382 groups=["Buttons"]]
+layout_mode = 2
+
+[node name="Button" type="Button" parent="Background/CenterContainer/VBoxContainer/CenterContainer/GridContainer/G" unique_id=1627126935 node_paths=PackedStringArray("opposite", "input")]
+custom_minimum_size = Vector2(40, 0)
+layout_mode = 2
+theme = ExtResource("10_70bp7")
+text = "ᛉ"
+script = ExtResource("1_8vfpr")
+opposite = NodePath("../Button2")
+input = NodePath("../../../../display/HBoxContainer/Display/Input")
+
+[node name="Button2" type="Button" parent="Background/CenterContainer/VBoxContainer/CenterContainer/GridContainer/G" unique_id=2128862072 node_paths=PackedStringArray("opposite", "input")]
+custom_minimum_size = Vector2(40, 0)
+layout_mode = 2
+theme = ExtResource("10_70bp7")
+text = "ᛵᛉ"
+script = ExtResource("1_8vfpr")
+opposite = NodePath("../Button")
+input = NodePath("../../../../display/HBoxContainer/Display/Input")
+
+[node name="H" type="SplitContainer" parent="Background/CenterContainer/VBoxContainer/CenterContainer/GridContainer" unique_id=1245444048 groups=["Buttons"]]
+layout_mode = 2
+
+[node name="Button" type="Button" parent="Background/CenterContainer/VBoxContainer/CenterContainer/GridContainer/H" unique_id=147191580 node_paths=PackedStringArray("opposite", "input")]
+custom_minimum_size = Vector2(40, 0)
+layout_mode = 2
+theme = ExtResource("10_70bp7")
+text = "ᛋ"
+script = ExtResource("1_8vfpr")
+opposite = NodePath("../Button2")
+input = NodePath("../../../../display/HBoxContainer/Display/Input")
+
+[node name="Button2" type="Button" parent="Background/CenterContainer/VBoxContainer/CenterContainer/GridContainer/H" unique_id=1040094281 node_paths=PackedStringArray("opposite", "input")]
+custom_minimum_size = Vector2(40, 0)
+layout_mode = 2
+theme = ExtResource("10_70bp7")
+text = "ᛵᛋ"
+script = ExtResource("1_8vfpr")
+opposite = NodePath("../Button")
+input = NodePath("../../../../display/HBoxContainer/Display/Input")
+
+[node name="I" type="SplitContainer" parent="Background/CenterContainer/VBoxContainer/CenterContainer/GridContainer" unique_id=895847019 groups=["Buttons"]]
+layout_mode = 2
+
+[node name="Button" type="Button" parent="Background/CenterContainer/VBoxContainer/CenterContainer/GridContainer/I" unique_id=1738696185 node_paths=PackedStringArray("opposite", "input")]
+custom_minimum_size = Vector2(40, 0)
+layout_mode = 2
+theme = ExtResource("10_70bp7")
+text = "ᛗ"
+script = ExtResource("1_8vfpr")
+opposite = NodePath("../Button2")
+input = NodePath("../../../../display/HBoxContainer/Display/Input")
+
+[node name="Button2" type="Button" parent="Background/CenterContainer/VBoxContainer/CenterContainer/GridContainer/I" unique_id=624993152 node_paths=PackedStringArray("opposite", "input")]
+custom_minimum_size = Vector2(40, 0)
+layout_mode = 2
+theme = ExtResource("10_70bp7")
+text = "ᛵᛗ"
+script = ExtResource("1_8vfpr")
+opposite = NodePath("../Button")
+input = NodePath("../../../../display/HBoxContainer/Display/Input")
+
+[node name="J" type="SplitContainer" parent="Background/CenterContainer/VBoxContainer/CenterContainer/GridContainer" unique_id=1542412122 groups=["Buttons"]]
+layout_mode = 2
+
+[node name="Button" type="Button" parent="Background/CenterContainer/VBoxContainer/CenterContainer/GridContainer/J" unique_id=799962211 node_paths=PackedStringArray("opposite", "input")]
+custom_minimum_size = Vector2(40, 0)
+layout_mode = 2
+theme = ExtResource("10_70bp7")
+text = "ᛝ"
+script = ExtResource("1_8vfpr")
+opposite = NodePath("../Button2")
+input = NodePath("../../../../display/HBoxContainer/Display/Input")
+
+[node name="Button2" type="Button" parent="Background/CenterContainer/VBoxContainer/CenterContainer/GridContainer/J" unique_id=771063055 node_paths=PackedStringArray("opposite", "input")]
+custom_minimum_size = Vector2(40, 0)
+layout_mode = 2
+theme = ExtResource("10_70bp7")
+text = "ᛵᛝ"
+script = ExtResource("1_8vfpr")
+opposite = NodePath("../Button")
+input = NodePath("../../../../display/HBoxContainer/Display/Input")
+
+[node name="K" type="SplitContainer" parent="Background/CenterContainer/VBoxContainer/CenterContainer/GridContainer" unique_id=1456276269 groups=["Buttons"]]
+layout_mode = 2
+
+[node name="Button" type="Button" parent="Background/CenterContainer/VBoxContainer/CenterContainer/GridContainer/K" unique_id=1121619505 node_paths=PackedStringArray("opposite", "input")]
+custom_minimum_size = Vector2(40, 0)
+layout_mode = 2
+theme = ExtResource("10_70bp7")
+text = "ᛮ"
+script = ExtResource("1_8vfpr")
+opposite = NodePath("../Button2")
+input = NodePath("../../../../display/HBoxContainer/Display/Input")
+
+[node name="Button2" type="Button" parent="Background/CenterContainer/VBoxContainer/CenterContainer/GridContainer/K" unique_id=80897733 node_paths=PackedStringArray("opposite", "input")]
+custom_minimum_size = Vector2(40, 0)
+layout_mode = 2
+theme = ExtResource("10_70bp7")
+text = "ᛵᛮ"
+script = ExtResource("1_8vfpr")
+opposite = NodePath("../Button")
+input = NodePath("../../../../display/HBoxContainer/Display/Input")
+
+[node name="L" type="SplitContainer" parent="Background/CenterContainer/VBoxContainer/CenterContainer/GridContainer" unique_id=1855148651 groups=["Buttons"]]
+layout_mode = 2
+
+[node name="Button" type="Button" parent="Background/CenterContainer/VBoxContainer/CenterContainer/GridContainer/L" unique_id=786755839 node_paths=PackedStringArray("opposite", "input")]
+custom_minimum_size = Vector2(40, 0)
+layout_mode = 2
+theme = ExtResource("10_70bp7")
+text = "ᛱ"
+script = ExtResource("1_8vfpr")
+opposite = NodePath("../Button2")
+input = NodePath("../../../../display/HBoxContainer/Display/Input")
+
+[node name="Button2" type="Button" parent="Background/CenterContainer/VBoxContainer/CenterContainer/GridContainer/L" unique_id=938620389 node_paths=PackedStringArray("opposite", "input")]
+custom_minimum_size = Vector2(40, 0)
+layout_mode = 2
+theme = ExtResource("10_70bp7")
+text = "ᛵᛱ"
+script = ExtResource("1_8vfpr")
+opposite = NodePath("../Button")
+input = NodePath("../../../../display/HBoxContainer/Display/Input")
+
+[node name="Panel" type="Panel" parent="Background/CenterContainer/VBoxContainer" unique_id=2122406416]
+self_modulate = Color(1, 1, 1, 0)
+custom_minimum_size = Vector2(100, 100)
+layout_mode = 2
+
+[node name="ProgressBar" type="ProgressBar" parent="." unique_id=1293138003]
+custom_minimum_size = Vector2(0, 15)
+layout_mode = 0
+offset_left = 20.0
+offset_top = 50.0
+offset_right = 366.0
+offset_bottom = 83.0
+theme_override_font_sizes/font_size = 1
+value = 50.0
+show_percentage = false
+script = ExtResource("8_um1pq")
+
+[node name="progress" type="Label" parent="ProgressBar" unique_id=1239393427]
+layout_mode = 0
+offset_left = 2.0
+offset_top = 2.0
+offset_right = 345.0
+offset_bottom = 31.0
+theme_override_font_sizes/font_size = 20
+text = "text"
+horizontal_alignment = 1
+vertical_alignment = 1
+script = ExtResource("9_dk2es")
+
+[node name="Level" type="Label" parent="." unique_id=123353267]
+layout_mode = 0
+offset_left = 5.0
+offset_top = 7.0
+offset_right = 61.0
+offset_bottom = 35.0
+theme_override_font_sizes/font_size = 25
+text = " Level"
+script = ExtResource("6_nj1pm")
+
+[node name="Coins" type="Label" parent="." unique_id=1067918660]
+layout_mode = 0
+offset_left = 275.0
+offset_top = 7.0
+offset_right = 385.0
+offset_bottom = 35.0
+theme_override_colors/font_color = Color(1, 0.89411765, 0.4392157, 1)
+theme_override_font_sizes/font_size = 25
+text = "90000⍟"
+horizontal_alignment = 2
+script = ExtResource("7_xdi35")
+
+[connection signal="lvl_end" from="Background/CenterContainer/VBoxContainer/display/HBoxContainer/send/Wand" to="." method="_on_wand_lvl_end"]

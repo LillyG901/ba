@@ -1,0 +1,21 @@
+[gd_scene format=3 uid="uid://bi1kpbmiypgrl"]
+
+[ext_resource type="Script" uid="uid://dq7dyhdvxxbq5" path="res://UI/Notepad/checkbox.gd" id="1_exwdx"]
+
+[node name="Checkbox" type="Control" unique_id=1804629009]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Button" type="Button" parent="." unique_id=438076902]
+layout_mode = 1
+anchors_preset = 10
+anchor_right = 1.0
+offset_bottom = 22.0
+grow_horizontal = 2
+theme_override_font_sizes/font_size = 10
+text = "    "
+script = ExtResource("1_exwdx")

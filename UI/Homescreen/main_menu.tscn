@@ -1,0 +1,113 @@
+[gd_scene format=3 uid="uid://eea6vc2nlppt"]
+
+[ext_resource type="Script" uid="uid://cphl4fpwyr1c8" path="res://UI/Homescreen/start_level.gd" id="1_k4e3x"]
+[ext_resource type="Script" uid="uid://q3ipsod3sqea" path="res://UI/Homescreen/quit.gd" id="2_1hj1v"]
+[ext_resource type="Script" uid="uid://di0vdlov450mv" path="res://UI/Homescreen/tutorial.gd" id="2_oaw5c"]
+[ext_resource type="Script" uid="uid://baaqal30x2hgd" path="res://UI/level_display.gd" id="3_lrnir"]
+[ext_resource type="Script" uid="uid://ci4i0a8whgfuj" path="res://UI/coin_display.gd" id="4_b4ar4"]
+[ext_resource type="Script" uid="uid://bmvr4x0woelfb" path="res://UI/Homescreen/point_display.gd" id="4_d8sou"]
+[ext_resource type="Script" uid="uid://dw2c84jm85cir" path="res://UI/Homescreen/reset.gd" id="6_8gvju"]
+
+[node name="MainMenu" type="Control" unique_id=2142075929]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Title" type="Label" parent="." unique_id=798223163]
+layout_mode = 1
+anchors_preset = -1
+anchor_right = 1.0
+anchor_bottom = 0.41500002
+offset_bottom = 0.07998657
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_font_sizes/font_size = 100
+text = "[SAT game]"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="GridContainer" type="GridContainer" parent="." unique_id=32518705]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.508
+anchor_top = 0.657
+anchor_right = 0.508
+anchor_bottom = 0.657
+offset_left = -258.216
+offset_top = -91.73599
+offset_right = 258.784
+offset_bottom = 92.26401
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/h_separation = 30
+theme_override_constants/v_separation = 30
+columns = 2
+
+[node name="Play" type="Button" parent="GridContainer" unique_id=1346610230]
+layout_mode = 2
+theme_override_font_sizes/font_size = 50
+text = "     Play     "
+script = ExtResource("1_k4e3x")
+
+[node name="Tutorial" type="Button" parent="GridContainer" unique_id=754351918]
+layout_mode = 2
+theme_override_font_sizes/font_size = 50
+text = "  Tutorial  "
+script = ExtResource("2_oaw5c")
+
+[node name="Shop" type="Button" parent="GridContainer" unique_id=937315186]
+layout_mode = 2
+theme_override_font_sizes/font_size = 50
+text = "Shop
+"
+
+[node name="Quit" type="Button" parent="GridContainer" unique_id=1210424591]
+layout_mode = 2
+theme_override_font_sizes/font_size = 50
+text = "Quit
+"
+script = ExtResource("2_1hj1v")
+
+[node name="VBoxContainer" type="VBoxContainer" parent="." unique_id=1928214139]
+layout_mode = 1
+anchors_preset = -1
+anchor_top = 0.31800002
+anchor_right = 1.0
+anchor_bottom = 0.44400004
+offset_top = -0.06401062
+offset_bottom = 0.28796387
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Level" type="Label" parent="VBoxContainer" unique_id=1536841703 groups=["display_data"]]
+layout_mode = 2
+text = "Level:"
+horizontal_alignment = 1
+script = ExtResource("3_lrnir")
+
+[node name="points" type="Label" parent="VBoxContainer" unique_id=1250987977 groups=["display_data"]]
+layout_mode = 2
+text = "Points:"
+horizontal_alignment = 1
+script = ExtResource("4_d8sou")
+
+[node name="coins" type="Label" parent="VBoxContainer" unique_id=393113579 groups=["display_data"]]
+layout_mode = 2
+text = "Coins:"
+horizontal_alignment = 1
+script = ExtResource("4_b4ar4")
+
+[node name="Reset" type="Button" parent="." unique_id=113938378]
+layout_mode = 0
+offset_left = 23.0
+offset_top = 16.0
+offset_right = 78.0
+offset_bottom = 47.0
+tooltip_text = "This button resets points, coins and level to 0,0,1 respectively.
+Any saved data is lost."
+text = "Reset
+"
+script = ExtResource("6_8gvju")

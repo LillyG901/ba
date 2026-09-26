@@ -1,0 +1,13 @@
+[gd_scene format=3 uid="uid://d3l75fcrsw0ap"]
+
+[ext_resource type="PackedScene" uid="uid://c86c4to57asun" path="res://UI/level_base.tscn" id="1_l47jw"]
+[ext_resource type="Script" uid="uid://bx4ah081y08g5" path="res://UI/Level/spawner_2d.gd" id="2_or1st"]
+[ext_resource type="PackedScene" uid="uid://bh8t6t5g1moal" path="res://Monster/Monster.tscn" id="3_l47jw"]
+
+[node name="Monsterspawner" type="Node2D" unique_id=1445456941]
+
+[node name="Spawner2D" type="Node2D" parent="." unique_id=1489796485]
+script = ExtResource("2_or1st")
+mob_scene = ExtResource("3_l47jw")
+
+[node name="LevelBase" parent="." unique_id=67434288 groups=["RuneSet"] instance=ExtResource("1_l47jw")]

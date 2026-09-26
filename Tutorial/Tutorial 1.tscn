@@ -1,0 +1,101 @@
+[gd_scene format=3 uid="uid://b2fkq8n6nq6ld"]
+
+[ext_resource type="Script" uid="uid://cyviq7b5vxt5a" path="res://Tutorial/tutorial_set_up.gd" id="1_d84ve"]
+[ext_resource type="PackedScene" uid="uid://d3l75fcrsw0ap" path="res://UI/Level/Monsterspawner.tscn" id="2_p2s08"]
+[ext_resource type="Script" uid="uid://bsglr0f1cybu2" path="res://Tutorial/popup_panel.gd" id="3_p2s08"]
+[ext_resource type="Script" uid="uid://dxchqk3sm1d3a" path="res://Tutorial/exit_tutorial.gd" id="4_3qywq"]
+[ext_resource type="Script" uid="uid://dq75r5dm8wjye" path="res://Tutorial/t1_dialog_next.gd" id="4_kjlp3"]
+[ext_resource type="Script" uid="uid://dw7jm5gpv24eh" path="res://Tutorial/skip.gd" id="5_0g8e4"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_p2s08"]
+bg_color = Color(0.28235295, 0.6509804, 0.78039217, 0.84705883)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_0g8e4"]
+bg_color = Color(0.18039216, 0.18039216, 0.18039216, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_twihb"]
+bg_color = Color(0.3019608, 0.3019608, 0.3019608, 1)
+
+[node name="Tutorial1" type="Node2D" unique_id=918106581]
+script = ExtResource("1_d84ve")
+
+[node name="Monsterspawner" parent="." unique_id=1445456941 instance=ExtResource("2_p2s08")]
+
+[node name="Control" type="Control" parent="." unique_id=382990550]
+custom_minimum_size = Vector2(100, 100)
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -4.0
+offset_top = -3.0
+offset_right = 1147.0
+offset_bottom = 653.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="PopupPanel" type="PopupPanel" parent="Control" unique_id=1764004156]
+oversampling_override = 1.0
+size = Vector2i(792, 260)
+theme_override_styles/panel = SubResource("StyleBoxFlat_p2s08")
+script = ExtResource("3_p2s08")
+
+[node name="MarginContainer" type="MarginContainer" parent="Control/PopupPanel" unique_id=2078850592]
+offset_right = 792.0
+offset_bottom = 260.0
+theme_override_constants/margin_left = 50
+theme_override_constants/margin_top = 50
+theme_override_constants/margin_right = 50
+theme_override_constants/margin_bottom = 50
+
+[node name="VBoxContainer" type="VBoxContainer" parent="Control/PopupPanel/MarginContainer" unique_id=724430890]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="Control/PopupPanel/MarginContainer/VBoxContainer" unique_id=460616502]
+layout_mode = 2
+text = "Welcome Mage! I'm here to train you on how we keep our kingdom safe."
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="MarginContainer2" type="MarginContainer" parent="Control/PopupPanel/MarginContainer/VBoxContainer" unique_id=2096795671]
+layout_mode = 2
+theme_override_constants/margin_left = 300
+theme_override_constants/margin_top = 50
+theme_override_constants/margin_right = 300
+theme_override_constants/margin_bottom = 0
+
+[node name="Button" type="Button" parent="Control/PopupPanel/MarginContainer/VBoxContainer/MarginContainer2" unique_id=486386016 node_paths=PackedStringArray("text_box", "panel")]
+layout_mode = 2
+text = "Next
+"
+script = ExtResource("4_kjlp3")
+text_box = NodePath("../../Label")
+panel = NodePath("../../../..")
+
+[node name="Exit Tutorial" type="Button" parent="." unique_id=1820730342]
+offset_left = 1028.0
+offset_top = 600.0
+offset_right = 1130.0
+offset_bottom = 631.0
+text = "End Tutorial"
+script = ExtResource("4_3qywq")
+
+[node name="Skip" type="Button" parent="." unique_id=454000396]
+offset_left = 1031.0
+offset_top = 559.0
+offset_right = 1121.0
+offset_bottom = 590.0
+text = "Next Level"
+script = ExtResource("5_0g8e4")
+
+[node name="Hide unnessecessary UI" type="Panel" parent="." unique_id=541313352]
+offset_right = 390.0
+offset_bottom = 75.0
+theme_override_styles/panel = SubResource("StyleBoxFlat_0g8e4")
+
+[node name="Hide unnessecessary UI2" type="Panel" parent="." unique_id=288973615]
+offset_left = 763.0
+offset_right = 1153.0
+offset_bottom = 75.0
+theme_override_styles/panel = SubResource("StyleBoxFlat_twihb")

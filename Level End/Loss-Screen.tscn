@@ -1,0 +1,43 @@
+[gd_scene format=3 uid="uid://dypubjuldh6s4"]
+
+[ext_resource type="Script" uid="uid://bps4nrpdi6d35" path="res://Level End/main_menu_button.gd" id="1_2sc60"]
+[ext_resource type="Script" uid="uid://q3ipsod3sqea" path="res://UI/Homescreen/quit.gd" id="2_puvu3"]
+[ext_resource type="Script" uid="uid://cphl4fpwyr1c8" path="res://UI/Homescreen/start_level.gd" id="3_puvu3"]
+
+[node name="LossScreen" type="Node2D" unique_id=1125136950]
+
+[node name="Label" type="Label" parent="." unique_id=1538027490]
+offset_right = 1155.0
+offset_bottom = 647.0
+theme_override_font_sizes/font_size = 200
+text = "You lost."
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Main Menu" type="Button" parent="." unique_id=46923930]
+offset_left = 478.0
+offset_top = 446.0
+offset_right = 682.0
+offset_bottom = 524.0
+theme_override_font_sizes/font_size = 28
+text = "Main Menu"
+script = ExtResource("1_2sc60")
+
+[node name="Qui" type="Button" parent="." unique_id=105354705]
+offset_left = 706.0
+offset_top = 446.0
+offset_right = 910.0
+offset_bottom = 524.0
+theme_override_font_sizes/font_size = 28
+text = "Quit
+"
+script = ExtResource("2_puvu3")
+
+[node name="Next" type="Button" parent="." unique_id=1611694679]
+offset_left = 251.0
+offset_top = 446.0
+offset_right = 455.0
+offset_bottom = 524.0
+theme_override_font_sizes/font_size = 28
+text = "Next Round"
+script = ExtResource("3_puvu3")

@@ -1,0 +1,26 @@
+[gd_resource type="Theme" format=3 uid="uid://b7xes480rthow"]
+
+[ext_resource type="Texture2D" uid="uid://cmr1ma5qo45mh" path="res://Assets/Button_hov.png" id="1_edb84"]
+[ext_resource type="Texture2D" uid="uid://cnwkl6hn25epc" path="res://Assets/Button_dis.png" id="1_ra517"]
+[ext_resource type="Texture2D" uid="uid://b0cvuq4dlfs68" path="res://Assets/Button_def.png" id="2_ra517"]
+[ext_resource type="Texture2D" uid="uid://df8jcadkvy8sm" path="res://Assets/Button_pres.png" id="3_n6t0l"]
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_xvdpy"]
+texture = ExtResource("1_ra517")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_ngg3i"]
+texture = ExtResource("1_edb84")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_321o5"]
+texture = ExtResource("2_ra517")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_kegrn"]
+texture = ExtResource("3_n6t0l")
+
+[resource]
+default_font_size = 28
+Button/styles/disabled = SubResource("StyleBoxTexture_xvdpy")
+Button/styles/hover = SubResource("StyleBoxTexture_ngg3i")
+Button/styles/normal = SubResource("StyleBoxTexture_321o5")
+Button/styles/pressed = SubResource("StyleBoxTexture_kegrn")
+Label/font_sizes/font_size = 16

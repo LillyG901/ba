@@ -1,0 +1,61 @@
+[gd_scene format=3 uid="uid://idhkuv57jlsy"]
+
+[ext_resource type="Script" uid="uid://csqybbfnb442n" path="res://UI/Notepad/np_formula.gd" id="1_4uxst"]
+[ext_resource type="Script" uid="uid://df6sqgvmq52n0" path="res://UI/Notepad/notepad.gd" id="1_uh5v3"]
+[ext_resource type="Script" uid="uid://1a1dxrx2hjee" path="res://UI/Notepad/Input_grid.gd" id="1_ytrk4"]
+[ext_resource type="PackedScene" uid="uid://bi1kpbmiypgrl" path="res://UI/Notepad/checkbox.tscn" id="2_i2jm1"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_aytyc"]
+bg_color = Color(0.85882354, 0.85882354, 0.85882354, 0.8392157)
+
+[node name="Notepad" type="Control" unique_id=1703016935]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_uh5v3")
+
+[node name="PanelContainer" type="PanelContainer" parent="." unique_id=1775519344]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.002
+anchor_right = 1.0
+anchor_bottom = 0.994
+offset_left = -0.30400014
+offset_top = 1.0
+offset_right = -5.0
+offset_bottom = 0.881958
+size_flags_stretch_ratio = 0.0
+theme_override_styles/panel = SubResource("StyleBoxFlat_aytyc")
+
+[node name="HBoxContainer" type="HBoxContainer" parent="PanelContainer" unique_id=1635307339]
+layout_mode = 2
+
+[node name="GridContainer" type="GridContainer" parent="PanelContainer/HBoxContainer" unique_id=633964647]
+layout_mode = 2
+theme_override_constants/h_separation = 10
+script = ExtResource("1_ytrk4")
+box_scene = ExtResource("2_i2jm1")
+
+[node name="VSeparator" type="VSeparator" parent="PanelContainer/HBoxContainer" unique_id=873707355]
+layout_mode = 2
+
+[node name="ScrollContainer" type="ScrollContainer" parent="PanelContainer/HBoxContainer" unique_id=1789692493]
+custom_minimum_size = Vector2(100, 100)
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="GridContainer2" type="GridContainer" parent="PanelContainer/HBoxContainer/ScrollContainer" unique_id=657061070]
+custom_minimum_size = Vector2(100, 100)
+layout_mode = 2
+script = ExtResource("1_4uxst")
+box_scene = ExtResource("2_i2jm1")
+
+[node name="Button" type="Button" parent="PanelContainer/HBoxContainer/ScrollContainer/GridContainer2" unique_id=1001218705]
+layout_mode = 2
+text = "Add Row"
+
+[connection signal="pressed" from="PanelContainer/HBoxContainer/ScrollContainer/GridContainer2/Button" to="PanelContainer/HBoxContainer/GridContainer" method="_on_button_pressed"]
+[connection signal="pressed" from="PanelContainer/HBoxContainer/ScrollContainer/GridContainer2/Button" to="PanelContainer/HBoxContainer/ScrollContainer/GridContainer2" method="_on_button_pressed"]
