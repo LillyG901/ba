@@ -1,6 +1,7 @@
 [gd_scene format=3 uid="uid://bi1kpbmiypgrl"]
 
 [ext_resource type="Script" uid="uid://dq7dyhdvxxbq5" path="res://UI/Notepad/checkbox.gd" id="1_exwdx"]
+[ext_resource type="Theme" uid="uid://b7xes480rthow" path="res://Themes/runebuttontheme.tres" id="1_olvn4"]
 
 [node name="Checkbox" type="Control" unique_id=1804629009]
 layout_mode = 3
@@ -16,6 +17,7 @@ anchors_preset = 10
 anchor_right = 1.0
 offset_bottom = 22.0
 grow_horizontal = 2
+theme = ExtResource("1_olvn4")
 theme_override_font_sizes/font_size = 10
-text = "    "
+text = "        "
 script = ExtResource("1_exwdx")

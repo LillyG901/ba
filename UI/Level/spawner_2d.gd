@@ -10,7 +10,7 @@ func spawn_monster(count: int):
 	for i in range(count):
 		x += 150
 		if i%5 == 0:
-			x = 0 
+			x = 5 
 		if i%2 == 1:
 			y = 230 + randi()%150
 		else:

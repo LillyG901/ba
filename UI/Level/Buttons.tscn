@@ -16,6 +16,9 @@
 [ext_resource type="Script" uid="uid://05asyt5o08gn" path="res://UI/progress_label.gd" id="9_dk2es"]
 [ext_resource type="Theme" uid="uid://b7xes480rthow" path="res://Themes/runebuttontheme.tres" id="10_70bp7"]
 
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_17cpp"]
+bg_color = Color(0.45882353, 0.3882353, 0.31764707, 1)
+
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_321o5"]
 texture = ExtResource("2_yjt7i")
 
@@ -46,11 +49,18 @@ _bundled = {
 "version": 3
 }
 
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_mrncm"]
+bg_color = Color(0.6627451, 0.5568628, 0.39215687, 1)
+
 [node name="Ui" type="Control" unique_id=2140894698]
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
+offset_left = -1.0
+offset_top = -2.0
+offset_right = -1.0
+offset_bottom = -2.0
 grow_horizontal = 2
 grow_vertical = 2
 size_flags_horizontal = 3
@@ -66,6 +76,7 @@ anchor_bottom = 1.0
 offset_right = -765.0
 grow_horizontal = 2
 grow_vertical = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_17cpp")
 
 [node name="CenterContainer" type="CenterContainer" parent="Background" unique_id=1324670786]
 layout_mode = 2
@@ -388,6 +399,7 @@ offset_top = 50.0
 offset_right = 366.0
 offset_bottom = 83.0
 theme_override_font_sizes/font_size = 1
+theme_override_styles/fill = SubResource("StyleBoxFlat_mrncm")
 value = 50.0
 show_percentage = false
 script = ExtResource("8_um1pq")

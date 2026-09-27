@@ -18,7 +18,7 @@
 [sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_67u08"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_x1lge"]
-bg_color = Color(0.17283267, 0.17283267, 0.17283258, 1)
+bg_color = Color(0.45882353, 0.3882353, 0.31764707, 1)
 
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_weymq"]
 texture = ExtResource("2_mrncm")

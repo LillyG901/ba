@@ -6,6 +6,8 @@
 [ext_resource type="Script" uid="uid://brspnlb7mjlve" path="res://Monster/Sprite_Color.gd" id="4_2t8d6"]
 [ext_resource type="Texture2D" uid="uid://cwhfsnhhdg2ys" path="res://Assets/Schleim_Augen.png" id="5_3tcyu"]
 [ext_resource type="Texture2D" uid="uid://bnncroxfc1qrb" path="res://Assets/Schleim_death.png" id="6_3tcyu"]
+[ext_resource type="Texture2D" uid="uid://cpin2epty0nf2" path="res://Assets/GrasUnterSchleim.png" id="6_j8or5"]
+[ext_resource type="Script" uid="uid://b880jnfr6k0q8" path="res://Monster/gras.gd" id="7_d4w5c"]
 
 [sub_resource type="Animation" id="Animation_h3emb"]
 length = 0.001
@@ -25,7 +27,7 @@ tracks/0/keys = {
 tracks/1/type = "value"
 tracks/1/imported = false
 tracks/1/enabled = true
-tracks/1/path = NodePath("Slime/Sprite2D/Sprite2D2:frame")
+tracks/1/path = NodePath("Slime/Sprite2D/Augen:frame")
 tracks/1/interp = 1
 tracks/1/loop_wrap = true
 tracks/1/keys = {
@@ -70,7 +72,7 @@ step = 0.1
 tracks/0/type = "value"
 tracks/0/imported = false
 tracks/0/enabled = true
-tracks/0/path = NodePath("Slime/Sprite2D/Sprite2D2:frame")
+tracks/0/path = NodePath("Slime/Sprite2D/Augen:frame")
 tracks/0/interp = 1
 tracks/0/loop_wrap = true
 tracks/0/keys = {
@@ -117,7 +119,7 @@ length = 0.001
 tracks/0/type = "value"
 tracks/0/imported = false
 tracks/0/enabled = true
-tracks/0/path = NodePath("Sprite2D/Sprite2D2:frame")
+tracks/0/path = NodePath("Sprite2D/Augen:frame")
 tracks/0/interp = 1
 tracks/0/loop_wrap = true
 tracks/0/keys = {
@@ -135,7 +137,7 @@ step = 0.1
 tracks/0/type = "value"
 tracks/0/imported = false
 tracks/0/enabled = true
-tracks/0/path = NodePath("Sprite2D/Sprite2D2:frame")
+tracks/0/path = NodePath("Sprite2D/Augen:frame")
 tracks/0/interp = 1
 tracks/0/loop_wrap = true
 tracks/0/keys = {
@@ -167,7 +169,7 @@ texture = ExtResource("3_2t8d6")
 hframes = 8
 script = ExtResource("4_2t8d6")
 
-[node name="Sprite2D2" type="Sprite2D" parent="Slime/Sprite2D" unique_id=989808067]
+[node name="Augen" type="Sprite2D" parent="Slime/Sprite2D" unique_id=989808067]
 texture_filter = 1
 texture = ExtResource("5_3tcyu")
 hframes = 8
@@ -186,6 +188,13 @@ position = Vector2(470, 90)
 scale = Vector2(4.7, 4.7)
 texture = ExtResource("6_3tcyu")
 hframes = 8
+
+[node name="gras" type="Sprite2D" parent="Slime" unique_id=61820850]
+position = Vector2(470, 90)
+scale = Vector2(4.7, 4.7)
+texture = ExtResource("6_j8or5")
+hframes = 8
+script = ExtResource("7_d4w5c")
 
 [node name="MonsterSprite" type="Sprite2D" parent="." unique_id=191399550]
 position = Vector2(470, 90)

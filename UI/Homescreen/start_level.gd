@@ -13,7 +13,7 @@ func start_level(curLevel: int):
 	GlobalVars.monCount = (GlobalVars.curLevel-1)%10 + 1#0
 	
 	# potentially disable buttons 'ᚠᚣᚭᚱᚻᛃᛉᛋᛗᛝᛮᛱ'
-	var lvl_alph = GlobalVars.full_alphabet#.substr(0, int(curLevel/5) + 2)
+	var lvl_alph = GlobalVars.full_alphabet.substr(0, int(curLevel/5) + 2)
 	GlobalVars.alphabet = lvl_alph
 	GlobalVars.active_buttons(lvl_alph)
 	

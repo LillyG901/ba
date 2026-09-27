@@ -4,9 +4,14 @@
 [ext_resource type="Script" uid="uid://df6sqgvmq52n0" path="res://UI/Notepad/notepad.gd" id="1_uh5v3"]
 [ext_resource type="Script" uid="uid://1a1dxrx2hjee" path="res://UI/Notepad/Input_grid.gd" id="1_ytrk4"]
 [ext_resource type="PackedScene" uid="uid://bi1kpbmiypgrl" path="res://UI/Notepad/checkbox.tscn" id="2_i2jm1"]
+[ext_resource type="Theme" uid="uid://b7xes480rthow" path="res://Themes/runebuttontheme.tres" id="5_4j2l5"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_aytyc"]
 bg_color = Color(0.85882354, 0.85882354, 0.85882354, 0.8392157)
+
+[sub_resource type="StyleBoxLine" id="StyleBoxLine_or1st"]
+color = Color(0.4117647, 0.34509805, 0.23529412, 1)
+vertical = true
 
 [node name="Notepad" type="Control" unique_id=1703016935]
 layout_mode = 3
@@ -41,6 +46,7 @@ box_scene = ExtResource("2_i2jm1")
 
 [node name="VSeparator" type="VSeparator" parent="PanelContainer/HBoxContainer" unique_id=873707355]
 layout_mode = 2
+theme_override_styles/separator = SubResource("StyleBoxLine_or1st")
 
 [node name="ScrollContainer" type="ScrollContainer" parent="PanelContainer/HBoxContainer" unique_id=1789692493]
 custom_minimum_size = Vector2(100, 100)
@@ -55,7 +61,9 @@ box_scene = ExtResource("2_i2jm1")
 
 [node name="Button" type="Button" parent="PanelContainer/HBoxContainer/ScrollContainer/GridContainer2" unique_id=1001218705]
 layout_mode = 2
-text = "Add Row"
+theme = ExtResource("5_4j2l5")
+theme_override_font_sizes/font_size = 15
+text = "  Add Row  "
 
 [connection signal="pressed" from="PanelContainer/HBoxContainer/ScrollContainer/GridContainer2/Button" to="PanelContainer/HBoxContainer/GridContainer" method="_on_button_pressed"]
 [connection signal="pressed" from="PanelContainer/HBoxContainer/ScrollContainer/GridContainer2/Button" to="PanelContainer/HBoxContainer/ScrollContainer/GridContainer2" method="_on_button_pressed"]

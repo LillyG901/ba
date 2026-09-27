@@ -36,7 +36,7 @@ func format(formula: String):
 		var lbl = Label.new()
 		lbl.text = charac
 		lbl.set_horizontal_alignment(HORIZONTAL_ALIGNMENT_CENTER)
-		lbl.add_theme_color_override("font_color", Color(0.0, 0.0, 0.0, 1.0))
+		lbl.add_theme_color_override("font_color", Color("69583c"))
 		add_child(lbl)
 		
 		if (i < charray.size()):
@@ -44,7 +44,7 @@ func format(formula: String):
 			var and_lbl = Label.new()
 			and_lbl.text = " ∧ "
 			and_lbl.set_horizontal_alignment(HORIZONTAL_ALIGNMENT_CENTER)
-			and_lbl.add_theme_color_override("font_color", Color(0.0, 0.0, 0.0, 1.0))
+			and_lbl.add_theme_color_override("font_color", Color("69583c"))
 			add_child(and_lbl)
 		else:
 			clause_count+= 1

@@ -24,6 +24,14 @@
 [ext_resource type="Texture2D" uid="uid://bm8n4urcdiner" path="res://Assets/A.png" id="22_vd356"]
 [ext_resource type="Texture2D" uid="uid://djw0qeghh3xi8" path="res://Assets/T.png" id="23_utd84"]
 [ext_resource type="Texture2D" uid="uid://8l5egtoe224y" path="res://Assets/deurate.png" id="24_2bhnj"]
+[ext_resource type="Texture2D" uid="uid://dejykm3x0st65" path="res://Assets/Wand.png" id="25_2upm5"]
+[ext_resource type="Texture2D" uid="uid://h5c6xmtkpegr" path="res://Assets/MagicHat.png" id="25_17cpp"]
+[ext_resource type="Texture2D" uid="uid://bnncroxfc1qrb" path="res://Assets/Schleim_death.png" id="26_2bhnj"]
+[ext_resource type="Texture2D" uid="uid://dnfph3qg6pihc" path="res://Assets/Schleim_grey.png" id="27_17cpp"]
+[ext_resource type="Texture2D" uid="uid://cwhfsnhhdg2ys" path="res://Assets/Schleim_Augen.png" id="28_meyjn"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_67u08"]
+bg_color = Color(0.45721465, 0.387075, 0.31647664, 1)
 
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_oaw5c"]
 texture = ExtResource("1_weymq")
@@ -69,6 +77,12 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 
+[node name="PanelContainer" type="PanelContainer" parent="." unique_id=843550104]
+layout_mode = 0
+offset_right = 1151.0
+offset_bottom = 651.0
+theme_override_styles/panel = SubResource("StyleBoxFlat_67u08")
+
 [node name="Title" type="Label" parent="." unique_id=798223163]
 visible = false
 layout_mode = 1
@@ -112,6 +126,7 @@ theme_override_constants/separation = 100
 
 [node name="Level" type="Label" parent="CenterContainer/HBoxContainer" unique_id=1536841703 groups=["display_data"]]
 layout_mode = 2
+theme_override_colors/font_color = Color(0.3254902, 0.27058825, 0.18431373, 1)
 theme_override_font_sizes/font_size = 30
 text = "Level:"
 horizontal_alignment = 1
@@ -119,6 +134,7 @@ script = ExtResource("3_lrnir")
 
 [node name="points" type="Label" parent="CenterContainer/HBoxContainer" unique_id=1250987977 groups=["display_data"]]
 layout_mode = 2
+theme_override_colors/font_color = Color(0.3254902, 0.27058825, 0.18431373, 1)
 theme_override_font_sizes/font_size = 30
 text = "Points:"
 horizontal_alignment = 1
@@ -126,6 +142,7 @@ script = ExtResource("4_d8sou")
 
 [node name="coins" type="Label" parent="CenterContainer/HBoxContainer" unique_id=393113579 groups=["display_data"]]
 layout_mode = 2
+theme_override_colors/font_color = Color(0.3254902, 0.27058825, 0.18431373, 1)
 theme_override_font_sizes/font_size = 30
 text = "Coins:"
 horizontal_alignment = 1
@@ -182,25 +199,61 @@ text = "
 "
 script = ExtResource("2_1hj1v")
 
-[node name="S" type="Sprite2D" parent="." unique_id=1641192782]
+[node name="Decorations" type="Node2D" parent="." unique_id=2125665078]
+
+[node name="S" type="Sprite2D" parent="Decorations" unique_id=1641192782]
 position = Vector2(580.00006, 189)
 scale = Vector2(4.4606066, 3.990196)
 texture = ExtResource("20_3u61f")
 script = ExtResource("21_2upm5")
 
-[node name="A" type="Sprite2D" parent="." unique_id=684900093]
+[node name="A" type="Sprite2D" parent="Decorations" unique_id=684900093]
 position = Vector2(580.00006, 189)
 scale = Vector2(4.4606066, 3.990196)
 texture = ExtResource("22_vd356")
 script = ExtResource("21_2upm5")
 
-[node name="T" type="Sprite2D" parent="." unique_id=794917903]
+[node name="T" type="Sprite2D" parent="Decorations" unique_id=794917903]
 position = Vector2(580.00006, 189)
 scale = Vector2(4.4606066, 3.990196)
 texture = ExtResource("23_utd84")
 script = ExtResource("21_2upm5")
 
-[node name="deurate" type="Sprite2D" parent="." unique_id=884696143]
+[node name="deurate" type="Sprite2D" parent="Decorations" unique_id=884696143]
 position = Vector2(580.00006, 189)
 scale = Vector2(4.4606066, 3.990196)
 texture = ExtResource("24_2bhnj")
+
+[node name="Hat" type="Sprite2D" parent="Decorations" unique_id=2101196706]
+visible = false
+modulate = Color(0.6624523, 0.66245234, 0.66245216, 1)
+position = Vector2(1005, 487.99997)
+rotation = 0.12217305
+scale = Vector2(7, 7)
+texture = ExtResource("25_17cpp")
+
+[node name="wand" type="Sprite2D" parent="Decorations" unique_id=421700294]
+position = Vector2(970.99994, 449.99997)
+rotation = -0.4886922
+scale = Vector2(9, 9)
+texture = ExtResource("25_2upm5")
+
+[node name="Slime dead" type="Sprite2D" parent="Decorations" unique_id=367063230]
+position = Vector2(254, 534)
+rotation = 0.1308997
+scale = Vector2(5, 5)
+texture = ExtResource("26_2bhnj")
+hframes = 8
+frame = 7
+
+[node name="Slime alive" type="Sprite2D" parent="Decorations" unique_id=1640583990]
+position = Vector2(133.99998, 416.00003)
+rotation = -0.1308997
+scale = Vector2(7, 7)
+texture = ExtResource("27_17cpp")
+hframes = 8
+script = ExtResource("21_2upm5")
+
+[node name="eyes" type="Sprite2D" parent="Decorations/Slime alive" unique_id=1857760623]
+texture = ExtResource("28_meyjn")
+hframes = 8

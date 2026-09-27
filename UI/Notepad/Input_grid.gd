@@ -33,7 +33,7 @@ func format(formula: String):
 		var lbl = Label.new()
 		lbl.text = " " + charac + " "
 		lbl.set_horizontal_alignment(HORIZONTAL_ALIGNMENT_CENTER)
-		lbl.add_theme_color_override("font_color", Color(0.0, 0.0, 0.0, 1.0))
+		lbl.add_theme_color_override("font_color", Color("69583c"))
 		add_child(lbl)
 	letter_count+= 1
 	var empty_lbl = Label.new()
