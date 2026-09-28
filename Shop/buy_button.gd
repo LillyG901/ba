@@ -52,7 +52,8 @@ func put_on_hat():
 	self.texture_pressed = text_pres
 	# put on hat (showroom, general)
 	model.texture = hat_text
-	GlobalVars.curHat.append(hat_text)
+	if not hat_text in GlobalVars.curHat:
+		GlobalVars.curHat.append(hat_text)
 	return
 
 func bought():
@@ -68,7 +69,6 @@ func bought():
 
 
 func set_state_value(i):
-	print("i" + str(i))
 	state = int(i)
 	match state:
 		0: return

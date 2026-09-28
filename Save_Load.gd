@@ -6,13 +6,22 @@ func _ready() -> void:
 func save():
 	var save_file = FileAccess.open("user://savegame.save", FileAccess.WRITE)
 	
+	var hatStringArray = []
+	for hat in GlobalVars.curHat:
+		if hat:
+			var hatStr = str(hat)
+			hatStr = hatStr.split(")")[0]
+			hatStr = hatStr.remove_chars('(')
+			hat = hatStr
+			hatStringArray.append(hat)
+	
 	var save_data = {
 		"pointTotal": GlobalVars.pointTotal,
 		"last_lvl_points": GlobalVars.last_lvl_points,
 		"points_for_lvl_up": GlobalVars.points_for_lvl_up,
 		"curCoins": GlobalVars.curCoins,
 		"curLevel": GlobalVars.curLevel,
-		"curHats": GlobalVars.curHat,
+		"curHats": hatStringArray,
 		"hatArray": GlobalVars.hatArray
 	}
 	
@@ -46,8 +55,14 @@ func state_load():
 		GlobalVars.pointTotal = int(save_data["pointTotal"])
 		GlobalVars.points_for_lvl_up = int(save_data["points_for_lvl_up"])
 		GlobalVars.last_lvl_points = int(save_data["last_lvl_points"])
-		#GlobalVars.curHat = Array(save_data["curHats"])
-		#GlobalVars.hatArray = save_data["hatArray"]
+		var strHats = Array(save_data["curHats"])
+		for strHat in strHats:
+			if strHat:
+				var hat = load(strHat)
+				if not hat in GlobalVars.curHat:
+					GlobalVars.curHat.append(hat)
+		print(GlobalVars.curHat)
+		GlobalVars.hatArray = save_data["hatArray"]
 	
 	
 	return

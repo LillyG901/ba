@@ -28,7 +28,7 @@ var points_for_lvl_up = 100
 
 var curCoins = 0
 var curHat = [null]
-var hatArray = '22'
+var hatArray = '00'
 
 var timer_frozen = false
 var monCount = 10
