@@ -7,14 +7,17 @@
 [ext_resource type="Script" uid="uid://xbbievp2ww15" path="res://Shop/main_menu.gd" id="4_ewsmp"]
 [ext_resource type="Texture2D" uid="uid://dnfph3qg6pihc" path="res://Assets/Schleim_grey.png" id="5_hutto"]
 [ext_resource type="Texture2D" uid="uid://b0cvuq4dlfs68" path="res://Assets/Button_def.png" id="5_odrta"]
-[ext_resource type="Texture2D" uid="uid://bko0b1re7exoq" path="res://Assets/KroneAnim.png" id="6_mx506"]
 [ext_resource type="Texture2D" uid="uid://cqss1wlb3hldg" path="res://Assets/Buy_Button_def.png" id="7_udrab"]
 [ext_resource type="Texture2D" uid="uid://bculkimvko0my" path="res://Assets/Buy_Button_pres.png" id="8_87rty"]
+[ext_resource type="Texture2D" uid="uid://daa67wsrx764k" path="res://Assets/sunglassessAnim.png" id="8_udrab"]
 [ext_resource type="Texture2D" uid="uid://bw4uyqovt7llp" path="res://Assets/Buy_Button_hov.png" id="9_g8m28"]
 [ext_resource type="Script" uid="uid://doa4nk4n0haor" path="res://Shop/buy_button.gd" id="10_sshcw"]
 [ext_resource type="Texture2D" uid="uid://bfxl7dtw5lh4o" path="res://Assets/Hat_On_Button_dis.png" id="11_hjr5b"]
 [ext_resource type="Script" uid="uid://ci4i0a8whgfuj" path="res://UI/coin_display.gd" id="11_t5cwi"]
-[ext_resource type="Texture2D" uid="uid://c6kcq053yatc1" path="res://Assets/BasecapAnim.png" id="13_ewsmp"]
+[ext_resource type="Texture2D" uid="uid://55fi481rrfss" path="res://Assets/headbandAnim.png" id="14_mx506"]
+[ext_resource type="Texture2D" uid="uid://hxrd4u36n4el" path="res://Assets/gradCapAnim.png" id="15_87rty"]
+[ext_resource type="Texture2D" uid="uid://dgdae85neky8g" path="res://Assets/propHatAnim.png" id="15_udrab"]
+[ext_resource type="Script" uid="uid://b746frg1sn6v6" path="res://Shop/msg_poor.gd" id="18_87rty"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_tbyyq"]
 bg_color = Color(0.45721465, 0.387075, 0.31647664, 1)
@@ -27,6 +30,9 @@ texture = ExtResource("2_hutto")
 
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_w1slx"]
 texture = ExtResource("3_hjr5b")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_mx506"]
+texture = ExtResource("5_odrta")
 
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_67u08"]
 texture = ExtResource("5_odrta")
@@ -67,6 +73,7 @@ offset_left = 26.0
 offset_top = 26.0
 offset_right = 617.0
 offset_bottom = 617.0
+theme_override_styles/panel = SubResource("StyleBoxTexture_mx506")
 
 [node name="Model" type="Sprite2D" parent="showroom" unique_id=1329648746]
 position = Vector2(302, 409)
@@ -84,60 +91,24 @@ offset_top = 26.0
 offset_right = 1035.0
 offset_bottom = 612.0
 theme_override_constants/separation = 10
+alignment = 1
 
-[node name="hat_display" type="HBoxContainer" parent="VBoxContainer" unique_id=1766756569]
+[node name="sunglasses" type="HBoxContainer" parent="VBoxContainer" unique_id=805325695]
 layout_mode = 2
 theme_override_constants/separation = 20
 
-[node name="hat_case" type="PanelContainer" parent="VBoxContainer/hat_display" unique_id=447745391]
+[node name="hat_case" type="PanelContainer" parent="VBoxContainer/sunglasses" unique_id=1686729033]
 custom_minimum_size = Vector2(250, 128)
 layout_mode = 2
 theme_override_styles/panel = SubResource("StyleBoxTexture_67u08")
 
-[node name="hat" type="Sprite2D" parent="VBoxContainer/hat_display/hat_case" unique_id=287677639]
-position = Vector2(124, 165)
-scale = Vector2(8, 8)
-texture = ExtResource("6_mx506")
+[node name="hat" type="Sprite2D" parent="VBoxContainer/sunglasses/hat_case" unique_id=1871149454]
+position = Vector2(124, 97)
+scale = Vector2(6, 6)
+texture = ExtResource("8_udrab")
 hframes = 8
 
-[node name="price" type="Label" parent="VBoxContainer/hat_display/hat_case" unique_id=17532242]
-layout_mode = 2
-theme_override_colors/font_color = Color(0.4117647, 0.34509805, 0.23529412, 1)
-theme_override_font_sizes/font_size = 25
-text = "  10 ⍟
-
-"
-horizontal_alignment = 1
-
-[node name="TextureButton" type="TextureButton" parent="VBoxContainer/hat_display" unique_id=689896138 node_paths=PackedStringArray("price_tag", "model") groups=["hat_buttons"]]
-custom_minimum_size = Vector2(128, 0)
-layout_mode = 2
-texture_normal = ExtResource("7_udrab")
-texture_pressed = ExtResource("8_87rty")
-texture_hover = ExtResource("9_g8m28")
-texture_disabled = ExtResource("11_hjr5b")
-stretch_mode = 0
-script = ExtResource("10_sshcw")
-price_tag = NodePath("../hat_case/price")
-hat_text = ExtResource("6_mx506")
-model = NodePath("../../../showroom/Model/hat")
-
-[node name="hat_display2" type="HBoxContainer" parent="VBoxContainer" unique_id=1416093590]
-layout_mode = 2
-theme_override_constants/separation = 20
-
-[node name="hat_case" type="PanelContainer" parent="VBoxContainer/hat_display2" unique_id=1202368793]
-custom_minimum_size = Vector2(250, 128)
-layout_mode = 2
-theme_override_styles/panel = SubResource("StyleBoxTexture_67u08")
-
-[node name="hat" type="Sprite2D" parent="VBoxContainer/hat_display2/hat_case" unique_id=126374357]
-position = Vector2(124, 165)
-scale = Vector2(8, 8)
-texture = ExtResource("13_ewsmp")
-hframes = 8
-
-[node name="price" type="Label" parent="VBoxContainer/hat_display2/hat_case" unique_id=357249749]
+[node name="price" type="Label" parent="VBoxContainer/sunglasses/hat_case" unique_id=31291496]
 layout_mode = 2
 theme_override_colors/font_color = Color(0.4117647, 0.34509805, 0.23529412, 1)
 theme_override_font_sizes/font_size = 25
@@ -146,7 +117,7 @@ text = "  3 ⍟
 "
 horizontal_alignment = 1
 
-[node name="TextureButton" type="TextureButton" parent="VBoxContainer/hat_display2" unique_id=1647274330 node_paths=PackedStringArray("price_tag", "model") groups=["hat_buttons"]]
+[node name="TextureButton" type="TextureButton" parent="VBoxContainer/sunglasses" unique_id=1257906182 node_paths=PackedStringArray("price_tag", "model") groups=["hat_buttons"]]
 custom_minimum_size = Vector2(128, 0)
 layout_mode = 2
 texture_normal = ExtResource("7_udrab")
@@ -156,7 +127,118 @@ texture_disabled = ExtResource("11_hjr5b")
 stretch_mode = 0
 script = ExtResource("10_sshcw")
 price_tag = NodePath("../hat_case/price")
-hat_text = ExtResource("13_ewsmp")
+hat_text = ExtResource("8_udrab")
+model = NodePath("../../../showroom/Model/hat")
+
+[node name="strinband" type="HBoxContainer" parent="VBoxContainer" unique_id=1652431377]
+layout_mode = 2
+theme_override_constants/separation = 20
+
+[node name="hat_case" type="PanelContainer" parent="VBoxContainer/strinband" unique_id=730448959]
+custom_minimum_size = Vector2(250, 128)
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxTexture_67u08")
+
+[node name="hat" type="Sprite2D" parent="VBoxContainer/strinband/hat_case" unique_id=1186188693]
+position = Vector2(124, 116.5)
+scale = Vector2(5, 5)
+texture = ExtResource("14_mx506")
+hframes = 8
+
+[node name="price" type="Label" parent="VBoxContainer/strinband/hat_case" unique_id=1610961192]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.4117647, 0.34509805, 0.23529412, 1)
+theme_override_font_sizes/font_size = 25
+text = "  30 ⍟
+
+"
+horizontal_alignment = 1
+
+[node name="TextureButton" type="TextureButton" parent="VBoxContainer/strinband" unique_id=1524283474 node_paths=PackedStringArray("price_tag", "model") groups=["hat_buttons"]]
+custom_minimum_size = Vector2(128, 0)
+layout_mode = 2
+texture_normal = ExtResource("7_udrab")
+texture_pressed = ExtResource("8_87rty")
+texture_hover = ExtResource("9_g8m28")
+texture_disabled = ExtResource("11_hjr5b")
+stretch_mode = 0
+script = ExtResource("10_sshcw")
+price_tag = NodePath("../hat_case/price")
+hat_text = ExtResource("14_mx506")
+model = NodePath("../../../showroom/Model/hat")
+
+[node name="gradCap" type="HBoxContainer" parent="VBoxContainer" unique_id=1766756569]
+layout_mode = 2
+theme_override_constants/separation = 20
+
+[node name="hat_case" type="PanelContainer" parent="VBoxContainer/gradCap" unique_id=447745391]
+custom_minimum_size = Vector2(250, 128)
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxTexture_67u08")
+
+[node name="hat" type="Sprite2D" parent="VBoxContainer/gradCap/hat_case" unique_id=287677639]
+position = Vector2(122, 169)
+scale = Vector2(7, 7)
+texture = ExtResource("15_87rty")
+hframes = 8
+
+[node name="price" type="Label" parent="VBoxContainer/gradCap/hat_case" unique_id=17532242]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.4117647, 0.34509805, 0.23529412, 1)
+theme_override_font_sizes/font_size = 25
+text = "  100 ⍟
+
+"
+horizontal_alignment = 1
+
+[node name="TextureButton" type="TextureButton" parent="VBoxContainer/gradCap" unique_id=689896138 node_paths=PackedStringArray("price_tag", "model") groups=["hat_buttons"]]
+custom_minimum_size = Vector2(128, 0)
+layout_mode = 2
+texture_normal = ExtResource("7_udrab")
+texture_pressed = ExtResource("8_87rty")
+texture_hover = ExtResource("9_g8m28")
+texture_disabled = ExtResource("11_hjr5b")
+stretch_mode = 0
+script = ExtResource("10_sshcw")
+price_tag = NodePath("../hat_case/price")
+hat_text = ExtResource("15_87rty")
+model = NodePath("../../../showroom/Model/hat")
+
+[node name="propHat" type="HBoxContainer" parent="VBoxContainer" unique_id=1416093590]
+layout_mode = 2
+theme_override_constants/separation = 20
+
+[node name="hat_case" type="PanelContainer" parent="VBoxContainer/propHat" unique_id=1202368793]
+custom_minimum_size = Vector2(250, 128)
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxTexture_67u08")
+
+[node name="hat" type="Sprite2D" parent="VBoxContainer/propHat/hat_case" unique_id=126374357]
+position = Vector2(124, 160)
+scale = Vector2(6, 6)
+texture = ExtResource("15_udrab")
+hframes = 8
+
+[node name="price" type="Label" parent="VBoxContainer/propHat/hat_case" unique_id=357249749]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.4117647, 0.34509805, 0.23529412, 1)
+theme_override_font_sizes/font_size = 25
+text = "  300 ⍟
+
+"
+horizontal_alignment = 1
+
+[node name="TextureButton" type="TextureButton" parent="VBoxContainer/propHat" unique_id=1647274330 node_paths=PackedStringArray("price_tag", "model") groups=["hat_buttons"]]
+custom_minimum_size = Vector2(128, 0)
+layout_mode = 2
+texture_normal = ExtResource("7_udrab")
+texture_pressed = ExtResource("8_87rty")
+texture_hover = ExtResource("9_g8m28")
+texture_disabled = ExtResource("11_hjr5b")
+stretch_mode = 0
+script = ExtResource("10_sshcw")
+price_tag = NodePath("../hat_case/price")
+hat_text = ExtResource("15_udrab")
 model = NodePath("../../../showroom/Model/hat")
 
 [node name="coins" type="Label" parent="." unique_id=991209285 groups=["display_data"]]
@@ -171,3 +253,21 @@ text = "Coins:
 "
 horizontal_alignment = 1
 script = ExtResource("11_t5cwi")
+
+[node name="MsgPoor" type="Label" parent="." unique_id=632767677]
+visible = false
+layout_mode = 0
+offset_left = 208.0
+offset_top = 208.0
+offset_right = 441.0
+offset_bottom = 311.0
+theme_override_font_sizes/font_size = 25
+text = "Not enough coins :("
+horizontal_alignment = 1
+vertical_alignment = 1
+script = ExtResource("18_87rty")
+
+[connection signal="noMoney" from="VBoxContainer/sunglasses/TextureButton" to="MsgPoor" method="_on_no_money"]
+[connection signal="noMoney" from="VBoxContainer/strinband/TextureButton" to="MsgPoor" method="_on_no_money"]
+[connection signal="noMoney" from="VBoxContainer/gradCap/TextureButton" to="MsgPoor" method="_on_no_money"]
+[connection signal="noMoney" from="VBoxContainer/propHat/TextureButton" to="MsgPoor" method="_on_no_money"]

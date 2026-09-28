@@ -61,7 +61,6 @@ func state_load():
 				var hat = load(strHat)
 				if not hat in GlobalVars.curHat:
 					GlobalVars.curHat.append(hat)
-		print(GlobalVars.curHat)
 		GlobalVars.hatArray = save_data["hatArray"]
 	
 	

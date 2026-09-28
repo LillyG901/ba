@@ -15,6 +15,7 @@ func _pressed() -> void:
 		2: take_off_hat()
 		_: print("error in shop")
 
+signal noMoney 
 func buy():
 	var price = int(price_tag.text.split(" ")[2])
 	if GlobalVars.curCoins >= price:
@@ -23,7 +24,7 @@ func buy():
 		bought()
 		state = 1
 	else:
-		# popup no money
+		noMoney.emit()
 		return
 
 func take_off_hat():
