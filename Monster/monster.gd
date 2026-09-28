@@ -45,7 +45,9 @@ func _ready() -> void:
 func die():
 	GlobalVars.killCount += 1
 	var anim_player = get_node("Slime/AnimationPlayer")
+	var anim_player2 = get_node("Slime/dead/AnimationPlayer")
 	alive_slime.hide()
 	dead_slime.show()
 	anim_player.play("death")
+	anim_player2.play("dead_hat")
 	dead = true

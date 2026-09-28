@@ -1,0 +1,173 @@
+[gd_scene format=3 uid="uid://cynltd65p6gf7"]
+
+[ext_resource type="Texture2D" uid="uid://c0c4sngkg5afy" path="res://Assets/Home_Button_def.png" id="1_mrwir"]
+[ext_resource type="Script" uid="uid://bpbjufiwdudx7" path="res://Shop/set_up.gd" id="1_odrta"]
+[ext_resource type="Texture2D" uid="uid://bw7xm4vep3bri" path="res://Assets/Home_Button_pres.png" id="2_hutto"]
+[ext_resource type="Texture2D" uid="uid://cx1ydbm6crjne" path="res://Assets/Home_Button_hov.png" id="3_hjr5b"]
+[ext_resource type="Script" uid="uid://xbbievp2ww15" path="res://Shop/main_menu.gd" id="4_ewsmp"]
+[ext_resource type="Texture2D" uid="uid://dnfph3qg6pihc" path="res://Assets/Schleim_grey.png" id="5_hutto"]
+[ext_resource type="Texture2D" uid="uid://b0cvuq4dlfs68" path="res://Assets/Button_def.png" id="5_odrta"]
+[ext_resource type="Texture2D" uid="uid://bko0b1re7exoq" path="res://Assets/KroneAnim.png" id="6_mx506"]
+[ext_resource type="Texture2D" uid="uid://cqss1wlb3hldg" path="res://Assets/Buy_Button_def.png" id="7_udrab"]
+[ext_resource type="Texture2D" uid="uid://bculkimvko0my" path="res://Assets/Buy_Button_pres.png" id="8_87rty"]
+[ext_resource type="Texture2D" uid="uid://bw4uyqovt7llp" path="res://Assets/Buy_Button_hov.png" id="9_g8m28"]
+[ext_resource type="Script" uid="uid://doa4nk4n0haor" path="res://Shop/buy_button.gd" id="10_sshcw"]
+[ext_resource type="Texture2D" uid="uid://bfxl7dtw5lh4o" path="res://Assets/Hat_On_Button_dis.png" id="11_hjr5b"]
+[ext_resource type="Script" uid="uid://ci4i0a8whgfuj" path="res://UI/coin_display.gd" id="11_t5cwi"]
+[ext_resource type="Texture2D" uid="uid://c6kcq053yatc1" path="res://Assets/BasecapAnim.png" id="13_ewsmp"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_tbyyq"]
+bg_color = Color(0.45721465, 0.387075, 0.31647664, 1)
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_noyow"]
+texture = ExtResource("1_mrwir")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_0y8y3"]
+texture = ExtResource("2_hutto")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_w1slx"]
+texture = ExtResource("3_hjr5b")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_67u08"]
+texture = ExtResource("5_odrta")
+
+[node name="Shop" type="Control" unique_id=345471638]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_odrta")
+
+[node name="background" type="PanelContainer" parent="." unique_id=1995757440]
+layout_mode = 0
+offset_right = 1151.0
+offset_bottom = 651.0
+theme_override_styles/panel = SubResource("StyleBoxFlat_tbyyq")
+
+[node name="Main Menu" type="Button" parent="." unique_id=381323623]
+custom_minimum_size = Vector2(64, 64)
+layout_mode = 0
+offset_left = 1064.0
+offset_top = 22.0
+offset_right = 1128.0
+offset_bottom = 86.0
+theme_override_font_sizes/font_size = 28
+theme_override_styles/normal = SubResource("StyleBoxTexture_noyow")
+theme_override_styles/pressed = SubResource("StyleBoxTexture_0y8y3")
+theme_override_styles/hover = SubResource("StyleBoxTexture_w1slx")
+text = "
+"
+script = ExtResource("4_ewsmp")
+
+[node name="showroom" type="PanelContainer" parent="." unique_id=462966998]
+layout_mode = 0
+offset_left = 26.0
+offset_top = 26.0
+offset_right = 617.0
+offset_bottom = 617.0
+
+[node name="Model" type="Sprite2D" parent="showroom" unique_id=1329648746]
+position = Vector2(302, 409)
+scale = Vector2(10, 10)
+texture = ExtResource("5_hutto")
+hframes = 8
+
+[node name="hat" type="Sprite2D" parent="showroom/Model" unique_id=754327722]
+hframes = 8
+
+[node name="VBoxContainer" type="VBoxContainer" parent="." unique_id=326690850]
+layout_mode = 0
+offset_left = 637.0
+offset_top = 26.0
+offset_right = 1035.0
+offset_bottom = 612.0
+theme_override_constants/separation = 10
+
+[node name="hat_display" type="HBoxContainer" parent="VBoxContainer" unique_id=1766756569]
+layout_mode = 2
+theme_override_constants/separation = 20
+
+[node name="hat_case" type="PanelContainer" parent="VBoxContainer/hat_display" unique_id=447745391]
+custom_minimum_size = Vector2(250, 128)
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxTexture_67u08")
+
+[node name="hat" type="Sprite2D" parent="VBoxContainer/hat_display/hat_case" unique_id=287677639]
+position = Vector2(124, 165)
+scale = Vector2(8, 8)
+texture = ExtResource("6_mx506")
+hframes = 8
+
+[node name="price" type="Label" parent="VBoxContainer/hat_display/hat_case" unique_id=17532242]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.4117647, 0.34509805, 0.23529412, 1)
+theme_override_font_sizes/font_size = 25
+text = "  10 ⍟
+
+"
+horizontal_alignment = 1
+
+[node name="TextureButton" type="TextureButton" parent="VBoxContainer/hat_display" unique_id=689896138 node_paths=PackedStringArray("price_tag", "model") groups=["hat_buttons"]]
+custom_minimum_size = Vector2(128, 0)
+layout_mode = 2
+texture_normal = ExtResource("7_udrab")
+texture_pressed = ExtResource("8_87rty")
+texture_hover = ExtResource("9_g8m28")
+texture_disabled = ExtResource("11_hjr5b")
+stretch_mode = 0
+script = ExtResource("10_sshcw")
+price_tag = NodePath("../hat_case/price")
+hat_text = ExtResource("6_mx506")
+model = NodePath("../../../showroom/Model/hat")
+
+[node name="hat_display2" type="HBoxContainer" parent="VBoxContainer" unique_id=1416093590]
+layout_mode = 2
+theme_override_constants/separation = 20
+
+[node name="hat_case" type="PanelContainer" parent="VBoxContainer/hat_display2" unique_id=1202368793]
+custom_minimum_size = Vector2(250, 128)
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxTexture_67u08")
+
+[node name="hat" type="Sprite2D" parent="VBoxContainer/hat_display2/hat_case" unique_id=126374357]
+position = Vector2(124, 165)
+scale = Vector2(8, 8)
+texture = ExtResource("13_ewsmp")
+hframes = 8
+
+[node name="price" type="Label" parent="VBoxContainer/hat_display2/hat_case" unique_id=357249749]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.4117647, 0.34509805, 0.23529412, 1)
+theme_override_font_sizes/font_size = 25
+text = "  3 ⍟
+
+"
+horizontal_alignment = 1
+
+[node name="TextureButton" type="TextureButton" parent="VBoxContainer/hat_display2" unique_id=1647274330 node_paths=PackedStringArray("price_tag", "model") groups=["hat_buttons"]]
+custom_minimum_size = Vector2(128, 0)
+layout_mode = 2
+texture_normal = ExtResource("7_udrab")
+texture_pressed = ExtResource("8_87rty")
+texture_hover = ExtResource("9_g8m28")
+texture_disabled = ExtResource("11_hjr5b")
+stretch_mode = 0
+script = ExtResource("10_sshcw")
+price_tag = NodePath("../hat_case/price")
+hat_text = ExtResource("13_ewsmp")
+model = NodePath("../../../showroom/Model/hat")
+
+[node name="coins" type="Label" parent="." unique_id=991209285 groups=["display_data"]]
+layout_mode = 0
+offset_left = 1054.0
+offset_top = 89.0
+offset_right = 1142.0
+offset_bottom = 131.0
+theme_override_colors/font_color = Color(0.3254902, 0.27058825, 0.18431373, 1)
+theme_override_font_sizes/font_size = 25
+text = "Coins:
+"
+horizontal_alignment = 1
+script = ExtResource("11_t5cwi")

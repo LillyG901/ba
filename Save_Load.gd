@@ -11,7 +11,9 @@ func save():
 		"last_lvl_points": GlobalVars.last_lvl_points,
 		"points_for_lvl_up": GlobalVars.points_for_lvl_up,
 		"curCoins": GlobalVars.curCoins,
-		"curLevel": GlobalVars.curLevel
+		"curLevel": GlobalVars.curLevel,
+		"curHats": GlobalVars.curHat,
+		"hatArray": GlobalVars.hatArray
 	}
 	
 	var json_string = JSON.stringify(save_data)
@@ -44,6 +46,8 @@ func state_load():
 		GlobalVars.pointTotal = int(save_data["pointTotal"])
 		GlobalVars.points_for_lvl_up = int(save_data["points_for_lvl_up"])
 		GlobalVars.last_lvl_points = int(save_data["last_lvl_points"])
+		#GlobalVars.curHat = Array(save_data["curHats"])
+		#GlobalVars.hatArray = save_data["hatArray"]
 	
 	
 	return

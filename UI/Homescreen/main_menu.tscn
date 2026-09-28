@@ -19,6 +19,7 @@
 [ext_resource type="Texture2D" uid="uid://bqtrr5j23haqv" path="res://Assets/Quit_Button_def.png" id="12_2bhnj"]
 [ext_resource type="Texture2D" uid="uid://d28dpchqvgstg" path="res://Assets/Quit_Button_pres.png" id="13_17cpp"]
 [ext_resource type="Texture2D" uid="uid://bmwxmojpurcl3" path="res://Assets/Quit_Button_hov.png" id="14_meyjn"]
+[ext_resource type="Script" uid="uid://cti40ae7rx73w" path="res://UI/Homescreen/shop.gd" id="16_meyjn"]
 [ext_resource type="Texture2D" uid="uid://c50dskh7od7xy" path="res://Assets/S.png" id="20_3u61f"]
 [ext_resource type="Script" uid="uid://brspnlb7mjlve" path="res://Monster/Sprite_Color.gd" id="21_2upm5"]
 [ext_resource type="Texture2D" uid="uid://bm8n4urcdiner" path="res://Assets/A.png" id="22_vd356"]
@@ -187,6 +188,7 @@ theme_override_styles/pressed = SubResource("StyleBoxTexture_xu7h2")
 theme_override_styles/hover = SubResource("StyleBoxTexture_daiek")
 text = "
 "
+script = ExtResource("16_meyjn")
 
 [node name="Quit" type="Button" parent="CenterContainer2/GridContainer" unique_id=1210424591]
 custom_minimum_size = Vector2(96, 96)
