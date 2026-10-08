@@ -8,7 +8,6 @@ func _ready() -> void:
 	
 
 func lose_pop_up():
-	print("hello I get called")
 	if !GlobalVars.won:
 		get_tree().call_group("Mobs", "remove_highlight")
 		highlight.hide()

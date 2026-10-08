@@ -40,9 +40,13 @@ func _format_seconds(time : float, use_milliseconds : bool) -> String:
 
 func _ready() -> void:
 	self.show()
+	GlobalSignals.connect("tutorial_6", show_self)
+	
 	if GlobalVars.tutorial_mode:
 		self.hide()
 
+func show_self():
+	self.show()
 
 func _on_ui_lvl_end() -> void:
 	GlobalVars.timer_frozen = true

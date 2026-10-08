@@ -1,0 +1,212 @@
+[gd_scene format=3 uid="uid://byodpdeoib2kd"]
+
+[ext_resource type="Script" uid="uid://cyviq7b5vxt5a" path="res://Tutorial/tutorial_set_up.gd" id="1_36emk"]
+[ext_resource type="PackedScene" uid="uid://d3l75fcrsw0ap" path="res://UI/Level/Monsterspawner.tscn" id="2_8wkrb"]
+[ext_resource type="Texture2D" uid="uid://c0c4sngkg5afy" path="res://Assets/Home_Button_def.png" id="3_5t36c"]
+[ext_resource type="Texture2D" uid="uid://bw7xm4vep3bri" path="res://Assets/Home_Button_pres.png" id="4_vnshx"]
+[ext_resource type="Texture2D" uid="uid://cx1ydbm6crjne" path="res://Assets/Home_Button_hov.png" id="5_y1w6s"]
+[ext_resource type="Script" uid="uid://dxchqk3sm1d3a" path="res://Tutorial/exit_tutorial.gd" id="6_3t34x"]
+[ext_resource type="Texture2D" uid="uid://guvqi4e0esql" path="res://Assets/X_Button_def.png" id="7_c1fxk"]
+[ext_resource type="Texture2D" uid="uid://6nnto2x0gnh3" path="res://Assets/X_Button_pres.png" id="8_pw4gm"]
+[ext_resource type="Texture2D" uid="uid://ckc27ukjnildb" path="res://Assets/X_Button_hov.png" id="9_xcbgt"]
+[ext_resource type="Script" uid="uid://bgs1atjyqjvy1" path="res://Tutorial/close_textbox.gd" id="10_8b6uw"]
+[ext_resource type="Texture2D" uid="uid://b32ta3470yoqf" path="res://Assets/Play_Button_def.png" id="11_jv28w"]
+[ext_resource type="Texture2D" uid="uid://c0svt35ey43fy" path="res://Assets/Play_Button_pres.png" id="12_vvxfw"]
+[ext_resource type="Texture2D" uid="uid://0i3j6akw6624" path="res://Assets/Play_Button_hov.png" id="13_hnx2x"]
+[ext_resource type="Script" uid="uid://ce0le1j3c2tp2" path="res://Tutorial/t3_dialog_next.gd" id="14_36emk"]
+[ext_resource type="Script" uid="uid://bpyd0vabiicdt" path="res://Tutorial/win_popup.gd" id="15_isg3b"]
+[ext_resource type="Script" uid="uid://ds1jfim2birwi" path="res://Tutorial/tut_4.gd" id="16_36emk"]
+[ext_resource type="Script" uid="uid://dtufsbqkqql5l" path="res://Tutorial/lose_popup.gd" id="17_3mvco"]
+[ext_resource type="Texture2D" uid="uid://jradqbw06aq1" path="res://Assets/Redo_Button_def.png" id="18_is0wf"]
+[ext_resource type="Texture2D" uid="uid://dhil34njc41vk" path="res://Assets/Redo_Button_pres.png" id="19_0c1td"]
+[ext_resource type="Texture2D" uid="uid://b3vct4mw2qmm" path="res://Assets/Redo_Button_hov.png" id="20_bfngp"]
+[ext_resource type="Script" uid="uid://cfhbi5f2x0xdr" path="res://Tutorial/tutorial1_reset.gd" id="21_t460d"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_0g8e4"]
+bg_color = Color(0.45882353, 0.3882353, 0.31764707, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_67u08"]
+bg_color = Color(0.3254902, 0.27058825, 0.18431373, 0.67058825)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_bf0ju"]
+draw_center = false
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.9843137, 0.07058824, 0.07058824, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_mwq4r"]
+bg_color = Color(0.45882353, 0.3882353, 0.31764707, 1)
+
+[node name="Tutorial1" type="Node2D" unique_id=918106581]
+script = ExtResource("1_36emk")
+
+[node name="Monsterspawner" parent="." unique_id=1445456941 instance=ExtResource("2_8wkrb")]
+
+[node name="Hide unnessecessary UI" type="Panel" parent="." unique_id=541313352]
+offset_right = 390.0
+offset_bottom = 93.0
+theme_override_styles/panel = SubResource("StyleBoxFlat_0g8e4")
+
+[node name="Exit Tutorial" type="TextureButton" parent="." unique_id=133140634]
+custom_minimum_size = Vector2(48, 48)
+offset_left = 404.0
+offset_top = 10.0
+offset_right = 452.0
+offset_bottom = 58.0
+texture_normal = ExtResource("3_5t36c")
+texture_pressed = ExtResource("4_vnshx")
+texture_hover = ExtResource("5_y1w6s")
+stretch_mode = 0
+script = ExtResource("6_3t34x")
+
+[node name="PanelContainer" type="PanelContainer" parent="." unique_id=470642483]
+offset_left = 435.0
+offset_top = 345.0
+offset_right = 1133.0
+offset_bottom = 622.0
+theme_override_styles/panel = SubResource("StyleBoxFlat_67u08")
+
+[node name="MarginContainer" type="MarginContainer" parent="PanelContainer" unique_id=2078850592]
+custom_minimum_size = Vector2(698, 277)
+custom_maximum_size = Vector2(698, 277)
+layout_mode = 2
+theme_override_constants/margin_left = 25
+theme_override_constants/margin_top = 25
+theme_override_constants/margin_right = 25
+theme_override_constants/margin_bottom = 50
+
+[node name="VBoxContainer" type="VBoxContainer" parent="PanelContainer/MarginContainer" unique_id=724430890]
+layout_mode = 2
+
+[node name="HBoxContainer" type="HBoxContainer" parent="PanelContainer/MarginContainer/VBoxContainer" unique_id=1411403078]
+layout_mode = 2
+alignment = 2
+
+[node name="X" type="TextureButton" parent="PanelContainer/MarginContainer/VBoxContainer/HBoxContainer" unique_id=1159037905 node_paths=PackedStringArray("textbox", "highlight")]
+layout_mode = 2
+texture_normal = ExtResource("7_c1fxk")
+texture_pressed = ExtResource("8_pw4gm")
+texture_hover = ExtResource("9_xcbgt")
+script = ExtResource("10_8b6uw")
+textbox = NodePath("../../../..")
+highlight = NodePath("../../../../../highlight")
+
+[node name="text" type="Label" parent="PanelContainer/MarginContainer/VBoxContainer" unique_id=460616502]
+layout_mode = 2
+text = "You may encounter monsters that have more than one glyph on their body."
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="nr" type="Label" parent="PanelContainer/MarginContainer/VBoxContainer" unique_id=150912913]
+layout_mode = 2
+theme_override_font_sizes/font_size = 12
+text = "1/3"
+horizontal_alignment = 1
+
+[node name="MarginContainer2" type="MarginContainer" parent="PanelContainer/MarginContainer/VBoxContainer" unique_id=2096795671]
+layout_mode = 2
+theme_override_constants/margin_left = 300
+theme_override_constants/margin_top = 20
+theme_override_constants/margin_right = 300
+theme_override_constants/margin_bottom = 0
+
+[node name="Button" type="TextureButton" parent="PanelContainer/MarginContainer/VBoxContainer/MarginContainer2" unique_id=1995582486 node_paths=PackedStringArray("text_box", "numbering", "highlight")]
+custom_minimum_size = Vector2(48, 48)
+custom_maximum_size = Vector2(48, 48)
+layout_mode = 2
+texture_normal = ExtResource("11_jv28w")
+texture_pressed = ExtResource("12_vvxfw")
+texture_hover = ExtResource("13_hnx2x")
+stretch_mode = 0
+script = ExtResource("14_36emk")
+text_box = NodePath("../../text")
+numbering = NodePath("../../nr")
+highlight = NodePath("../../../../../highlight")
+
+[node name="highlight" type="Panel" parent="." unique_id=2007105062]
+visible = false
+offset_left = 282.0
+offset_top = 204.0
+offset_right = 372.0
+offset_bottom = 295.0
+theme_override_styles/panel = SubResource("StyleBoxFlat_bf0ju")
+
+[node name="Win-Popup" type="Panel" parent="." unique_id=1277743274 node_paths=PackedStringArray("textbox", "highlight")]
+visible = false
+offset_left = 27.0
+offset_top = 130.0
+offset_right = 372.0
+offset_bottom = 516.0
+theme_override_styles/panel = SubResource("StyleBoxFlat_mwq4r")
+script = ExtResource("15_isg3b")
+textbox = NodePath("../PanelContainer")
+highlight = NodePath("../highlight")
+
+[node name="CenterContainer" type="CenterContainer" parent="Win-Popup" unique_id=707506168]
+layout_mode = 0
+offset_right = 345.0
+offset_bottom = 322.0
+
+[node name="VBoxContainer" type="VBoxContainer" parent="Win-Popup/CenterContainer" unique_id=2124514096]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="Win-Popup/CenterContainer/VBoxContainer" unique_id=1136199964]
+layout_mode = 2
+text = "Good Job! 
+Let's move on to the next Tutorial."
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="CenterContainer" type="CenterContainer" parent="Win-Popup/CenterContainer/VBoxContainer" unique_id=1214564760]
+layout_mode = 2
+
+[node name="tut4" type="TextureButton" parent="Win-Popup/CenterContainer/VBoxContainer/CenterContainer" unique_id=1001785769]
+custom_minimum_size = Vector2(32, 32)
+custom_maximum_size = Vector2(32, 32)
+layout_mode = 2
+texture_normal = ExtResource("11_jv28w")
+texture_pressed = ExtResource("12_vvxfw")
+texture_hover = ExtResource("13_hnx2x")
+stretch_mode = 0
+script = ExtResource("16_36emk")
+
+[node name="Lose-Popup" type="Panel" parent="." unique_id=648733 node_paths=PackedStringArray("textbox", "highlight")]
+visible = false
+offset_left = 27.0
+offset_top = 130.0
+offset_right = 372.0
+offset_bottom = 519.0
+theme_override_styles/panel = SubResource("StyleBoxFlat_mwq4r")
+script = ExtResource("17_3mvco")
+textbox = NodePath("../PanelContainer")
+highlight = NodePath("../highlight")
+
+[node name="CenterContainer" type="CenterContainer" parent="Lose-Popup" unique_id=1058374958]
+layout_mode = 0
+offset_right = 345.0
+offset_bottom = 322.0
+
+[node name="VBoxContainer" type="VBoxContainer" parent="Lose-Popup/CenterContainer" unique_id=1744433898]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="Lose-Popup/CenterContainer/VBoxContainer" unique_id=1203115587]
+layout_mode = 2
+text = "That wasn't quite right.
+Let's try again."
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="CenterContainer" type="CenterContainer" parent="Lose-Popup/CenterContainer/VBoxContainer" unique_id=963268268]
+layout_mode = 2
+
+[node name="Button" type="TextureButton" parent="Lose-Popup/CenterContainer/VBoxContainer/CenterContainer" unique_id=914666536]
+custom_minimum_size = Vector2(32, 32)
+custom_maximum_size = Vector2(32, 32)
+layout_mode = 2
+texture_normal = ExtResource("18_is0wf")
+texture_pressed = ExtResource("19_0c1td")
+texture_hover = ExtResource("20_bfngp")
+stretch_mode = 0
+script = ExtResource("21_t460d")

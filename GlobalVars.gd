@@ -75,6 +75,7 @@ var gen_monsters_randomly = true
 var lvl_seed = '1|1]1|1]0|1].1|0]0|0]1|1].0|0]1|1].'
 var negation = 'ᛵ '
 
+var max_spell_length = 12
 var alphabet = 'ᚠᚣᚭᚱᚻᛃᛉᛋᛗᛝᛮᛱ'
 var full_alphabet = 'ᚠᚣᚭᚱᚻᛃᛉᛋᛗᛝᛮᛱ'
 func gen_monster_string():
@@ -225,4 +226,5 @@ func reset_vars():
 							}
 	gen_monsters_randomly = true
 	notepad_hidden = false
+	max_spell_length = 12
 	

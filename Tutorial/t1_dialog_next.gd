@@ -11,7 +11,8 @@ If you wish to skip ahead or quit the tutorial at any point use one of the provi
 var i = 2
 var explanation = {
 	1: "Welcome Mage! I'm here to train you on how we keep our kingdom safe.",
-	2: "We are often overrun by monsters that can only be defeated with magic.",
+	2: "We are often overrun by monsters that can only be defeated with magic.
+	If you successfully defeat a monster it will turn grey. We call this desaturation.",
 	3: "To defeat a monster you must create a spell that contains the glyph on its body.",
 	4: "Use the buttons over here to create your spell.",
 	5: "You can see the spell you've written in the white box.",
