@@ -3,11 +3,19 @@
 [ext_resource type="PackedScene" uid="uid://dbly2tht6fyic" path="res://UI/Level/Buttons.tscn" id="1_c57mx"]
 [ext_resource type="Script" uid="uid://bc0v5c0fr7uoo" path="res://UI/v_split_container.gd" id="2_agmiq"]
 [ext_resource type="PackedScene" uid="uid://idhkuv57jlsy" path="res://UI/Notepad/Notepad.tscn" id="2_ctdcu"]
+[ext_resource type="Texture2D" uid="uid://ki5een5y30xd" path="res://Assets/Tutorial_Button_def.png" id="2_yyky2"]
 [ext_resource type="Script" uid="uid://dfubfcu7lr6g3" path="res://UI/timer.gd" id="3_e5hld"]
+[ext_resource type="Texture2D" uid="uid://b7vdhe85jju65" path="res://Assets/Tutorial_Button_pres.png" id="3_tsl48"]
+[ext_resource type="Texture2D" uid="uid://doqyydhpf28i1" path="res://Assets/Tutorial_Button_hov.png" id="4_8ib2m"]
+[ext_resource type="Script" uid="uid://bwkm6unc48lnw" path="res://UI/timer_help_button.gd" id="8_tsl48"]
 
 [sub_resource type="CanvasItemMaterial" id="CanvasItemMaterial_67u08"]
 blend_mode = 2
 light_mode = 2
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_67u08"]
+bg_color = Color(0.2921363, 0.2422241, 0.19219568, 0.61960787)
+border_color = Color(0.4117647, 0.34509805, 0.23529412, 1)
 
 [node name="LevelBase" type="Control" unique_id=1510557328]
 layout_mode = 3
@@ -16,17 +24,6 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
-
-[node name="Timer" type="RichTextLabel" parent="." unique_id=531402627]
-layout_mode = 0
-offset_right = 1150.0
-offset_bottom = 40.0
-theme_override_font_sizes/normal_font_size = 20
-bbcode_enabled = true
-text = "!Timer:
-"
-horizontal_alignment = 2
-script = ExtResource("3_e5hld")
 
 [node name="Ui" parent="." unique_id=833556461 instance=ExtResource("1_c57mx")]
 custom_minimum_size = Vector2(0, 470)
@@ -54,5 +51,48 @@ mouse_filter = 2
 layout_mode = 2
 size_flags_vertical = 3
 
-[connection signal="ui_lvl_end" from="Ui" to="Timer" method="_on_ui_lvl_end"]
+[node name="HBoxContainer" type="HBoxContainer" parent="." unique_id=1094035599]
+layout_mode = 0
+offset_right = 1151.0
+offset_bottom = 40.0
+
+[node name="Timer" type="RichTextLabel" parent="HBoxContainer" unique_id=531402627]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_font_sizes/normal_font_size = 20
+bbcode_enabled = true
+text = "!Timer:
+"
+horizontal_alignment = 2
+script = ExtResource("3_e5hld")
+
+[node name="TextureButton" type="TextureButton" parent="HBoxContainer" unique_id=1005141497]
+layout_mode = 2
+texture_normal = ExtResource("2_yyky2")
+texture_pressed = ExtResource("3_tsl48")
+texture_hover = ExtResource("4_8ib2m")
+script = ExtResource("8_tsl48")
+
+[node name="Panel" type="Panel" parent="HBoxContainer/TextureButton" unique_id=1642792649]
+visible = false
+layout_mode = 0
+offset_left = -152.0
+offset_top = 39.0
+offset_right = 25.0
+offset_bottom = 136.0
+theme_override_styles/panel = SubResource("StyleBoxFlat_67u08")
+
+[node name="CenterContainer" type="CenterContainer" parent="HBoxContainer/TextureButton/Panel" unique_id=1370144840]
+layout_mode = 0
+offset_right = 177.0
+offset_bottom = 96.0
+
+[node name="Label" type="Label" parent="HBoxContainer/TextureButton/Panel/CenterContainer" unique_id=872427117]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+text = "< 00:30:00 ★★★ 
+< 00:60:00 ★★
+< 01:30:00 ★   	    "
+
 [connection signal="ui_lvl_end" from="Ui" to="VSplitContainer" method="_on_ui_lvl_end"]
+[connection signal="ui_lvl_end" from="Ui" to="HBoxContainer/Timer" method="_on_ui_lvl_end"]

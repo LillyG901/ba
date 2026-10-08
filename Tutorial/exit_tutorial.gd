@@ -1,4 +1,4 @@
-extends Button
+extends TextureButton
 
 func _pressed() -> void:
 	GlobalVars.tutorial_mode = false

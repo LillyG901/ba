@@ -10,7 +10,7 @@ func lvl_one():
 	
 	# Buchstabenknöpfe deaktivieren
 	GlobalVars.monCount = 1
-	var lvl_alph = 'ᚠ'
+	var lvl_alph = 'ᚠᚣ'
 	GlobalVars.alphabet = lvl_alph
 	GlobalVars.active_buttons(lvl_alph)
 	

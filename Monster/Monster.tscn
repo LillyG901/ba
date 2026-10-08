@@ -230,6 +230,15 @@ _data = {
 &"hat": SubResource("Animation_0wagr")
 }
 
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_67u08"]
+bg_color = Color(1, 0, 0, 1)
+draw_center = false
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.99607843, 0.07058824, 0.07058824, 1)
+
 [node name="Monster" type="Node2D" unique_id=1843619076 node_paths=PackedStringArray("dead_slime", "alive_slime")]
 script = ExtResource("1_qheve")
 dead_slime = NodePath("Slime/dead")
@@ -289,6 +298,14 @@ libraries/ = SubResource("AnimationLibrary_i88bb")
 
 [node name="MonsterSprite" type="Sprite2D" parent="." unique_id=191399550]
 position = Vector2(470, 90)
+
+[node name="highlight" type="Panel" parent="MonsterSprite" unique_id=424120276]
+visible = false
+offset_left = -61.0
+offset_top = 19.0
+offset_right = 63.0
+offset_bottom = 59.0
+theme_override_styles/panel = SubResource("StyleBoxFlat_67u08")
 
 [node name="Runes" type="RichTextLabel" parent="MonsterSprite" unique_id=973456270]
 offset_left = -62.0

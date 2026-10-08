@@ -26,14 +26,14 @@ func kill_monster():
 	runeText.text = runeText.text.replace("ᛵ[color=#f43b4e]","[color=#f43b4e]ᛵ")
 	runeText.text = runeText.text.replace("ᛵ[color=#3b77f4]","[color=#3b77f4]ᛵ")
 var uncolored_text = ""
+
 func highlight_runes():
-	var runeText = get_node("MonsterSprite/Runes")
-	uncolored_text = runeText.text
-	runeText.text = runeText.text.replace(runeText.text,"[color=#00FFF2]" +  runeText.text  + "[/color]")
+	var highlight = get_node("MonsterSprite/highlight")
+	highlight.show()
 
 func remove_highlight():
-	var runeText = get_node("MonsterSprite/Runes")
-	runeText.text = runeText.text.replace(runeText.text, uncolored_text)
+	var highlight = get_node("MonsterSprite/highlight")
+	highlight.hide()
 
 @export var dead_slime: Sprite2D
 @export var alive_slime: Sprite2D

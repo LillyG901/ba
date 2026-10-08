@@ -21,6 +21,7 @@ func _pressed() -> void:
 		top_node.add_child(win_scr)
 	lvl_end.emit()
 	
+	
 	# evaluate win condition
 	if GlobalVars.monCount == GlobalVars.killCount:
 		GlobalVars.killCount = 0
@@ -28,6 +29,8 @@ func _pressed() -> void:
 	else:
 		GlobalVars.killCount = 0
 		lose()
+	
+	GlobalSignals.emit_signal("level_has_ended")
 
 signal lvl_end
 
@@ -40,8 +43,16 @@ func win():
 		var display = get_node("/root/WinScreen/Label")
 		display.text = "You won!"
 		#add points/coins/level ups
-		GlobalVars.pointTotal += GlobalVars.star_count*10 + 10
-		GlobalVars.curCoins += GlobalVars.star_count
+		
+		if GlobalVars.streak == 0:
+			GlobalVars.streak += 1
+		else:
+			GlobalVars.streak += 0.1
+		
+		
+		GlobalVars.pointTotal += GlobalVars.star_count*10*GlobalVars.streak + 10
+		GlobalVars.curCoins += GlobalVars.star_count 
+
 		if(GlobalVars.pointTotal >= GlobalVars.points_for_lvl_up):
 			GlobalVars.level_up()
 
@@ -49,6 +60,7 @@ func lose():
 	#show user result
 	GlobalVars.won = false
 	if !GlobalVars.tutorial_mode:
+		GlobalVars.streak = 0
 		var display = get_node("/root/WinScreen/Label")
 		display.text = "You lost!"
 		var assignment_display = get_node("/root/WinScreen/Sat_assignment")

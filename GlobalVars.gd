@@ -3,6 +3,7 @@ extends Node
 var won = true
 var tutorial_mode = false
 var notepad_hidden = false
+var streak = 0
 
 var spell = ""
 var spellMap = { "A": 0, "~A": 0, 

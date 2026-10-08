@@ -24,6 +24,7 @@ config/icon="res://icon.svg"
 GlobalVars="*uid://c82t40jdo07by"
 SatSolver="*uid://dgi6mdni8h50e"
 SaveLoad="*uid://csjywd27tlktf"
+GlobalSignals="*uid://cjno5pnvm47e0"
 
 [display]
 
