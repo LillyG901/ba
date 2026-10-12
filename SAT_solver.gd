@@ -92,8 +92,6 @@ func _clause_eval(formula: String) -> String:
 		
 		f_shortened = f_shortened.trim_suffix(",")
 		return f_shortened
-		
-
 func _sent_to_abc(sentence: String):
 	var alph = ""
 	sentence = sentence.remove_char(",".to_ascii_buffer()[0])
@@ -104,3 +102,33 @@ func _sent_to_abc(sentence: String):
 		if !alph.contains(letter):
 			alph += letter
 	return alph
+
+
+
+func _solution_count(formula: String, alphabet: String, solution: String):
+	if(formula == ""):
+		return [pow(2,len(alphabet)), solution]
+	elif(alphabet == ""):
+		return [0, "ABCDEFGHIJKL"]
+	
+	var curLetter = alphabet[0]
+	alphabet = alphabet.remove_char(curLetter.to_ascii_buffer()[0])
+	
+	var formula_true = formula.replace(curLetter, "+")
+	formula_true = formula_true.replace("~+", "-")
+	
+	var formula_false = formula.replace(curLetter, "-")
+	formula_false = formula_false.replace("~-", "+")
+	
+	var f_true_shortened = _clause_eval(formula_true)
+	var f_false_shortened = _clause_eval(formula_false)
+	
+	if (f_true_shortened == "FALSE" && f_false_shortened == "FALSE"):
+		return [0, "ABCDEFGHIJKL"]
+	elif (f_true_shortened == "FALSE"):
+		return _solution_count(f_false_shortened, alphabet, solution + "~" + curLetter + " ")
+	elif (f_false_shortened == "FALSE"):
+		return _solution_count(f_true_shortened, alphabet, solution + curLetter+ " ")
+	else:
+		return (_solution_count(f_true_shortened, alphabet, solution + curLetter+ " ") +
+		_solution_count(f_false_shortened, alphabet, solution + "~" + curLetter+ " "))

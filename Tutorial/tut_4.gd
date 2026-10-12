@@ -20,5 +20,7 @@ func lvl_four():
 	GlobalVars.gen_monsters_randomly = false
 	
 	#spell limit
+	GlobalVars.spell_limit = true
+	GlobalVars.max_spell_length = 1
 	
 	get_tree().change_scene_to_file("res://Tutorial/Tutorial 4.tscn")

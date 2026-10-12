@@ -30,6 +30,7 @@
 [ext_resource type="Texture2D" uid="uid://bnncroxfc1qrb" path="res://Assets/Schleim_death.png" id="26_2bhnj"]
 [ext_resource type="Texture2D" uid="uid://dnfph3qg6pihc" path="res://Assets/Schleim_grey.png" id="27_17cpp"]
 [ext_resource type="Texture2D" uid="uid://cwhfsnhhdg2ys" path="res://Assets/Schleim_Augen.png" id="28_meyjn"]
+[ext_resource type="Script" uid="uid://dgcnfjdpsc3pb" path="res://UI/Homescreen/cheat_input.gd" id="31_1p112"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_67u08"]
 bg_color = Color(0.45721465, 0.387075, 0.31647664, 1)
@@ -104,11 +105,12 @@ horizontal_alignment = 1
 vertical_alignment = 1
 
 [node name="Reset" type="Button" parent="." unique_id=113938378]
+visible = false
 layout_mode = 0
-offset_left = 23.0
-offset_top = 16.0
-offset_right = 78.0
-offset_bottom = 47.0
+offset_left = 24.0
+offset_top = 127.0
+offset_right = 79.0
+offset_bottom = 158.0
 tooltip_text = "This button resets points, coins and level to 0,0,1 respectively.
 Any saved data is lost."
 text = "Reset
@@ -259,3 +261,15 @@ script = ExtResource("21_2upm5")
 [node name="eyes" type="Sprite2D" parent="Decorations/Slime alive" unique_id=1857760623]
 texture = ExtResource("28_meyjn")
 hframes = 8
+
+[node name="TextEdit" type="TextEdit" parent="." unique_id=995057163]
+visible = false
+layout_mode = 0
+offset_left = 17.0
+offset_top = 10.0
+offset_right = 1132.0
+offset_bottom = 89.0
+placeholder_text = "hello I'm for cheats :>"
+script = ExtResource("31_1p112")
+
+[connection signal="enable_reset" from="TextEdit" to="Reset" method="_on_text_edit_enable_reset"]

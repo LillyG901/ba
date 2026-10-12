@@ -10,3 +10,7 @@ func _pressed() -> void:
 	GlobalVars.hatArray = '0000'
 	
 	get_tree().call_group("display_data", "update_data")
+
+
+func _on_text_edit_enable_reset() -> void:
+	self.show()

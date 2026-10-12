@@ -25,6 +25,7 @@ GlobalVars="*uid://c82t40jdo07by"
 SatSolver="*uid://dgi6mdni8h50e"
 SaveLoad="*uid://csjywd27tlktf"
 GlobalSignals="*uid://cjno5pnvm47e0"
+DifLvL="*uid://psmuna15buw5"
 
 [display]
 
@@ -43,6 +44,19 @@ folder_colors={
 Mobs=""
 RuneSet=""
 Buttons=""
+
+[input]
+
+cheat_bar_enable_p1={
+"deadzone": 0.2,
+"events": [Object(InputEventKey,"resource_local_to_scene":false,"resource_name":"","device":16,"window_id":0,"alt_pressed":true,"shift_pressed":true,"ctrl_pressed":false,"meta_pressed":false,"pressed":false,"keycode":0,"physical_keycode":83,"key_label":0,"unicode":0,"location":0,"echo":false,"script":null)
+]
+}
+send_cheat={
+"deadzone": 0.2,
+"events": [Object(InputEventKey,"resource_local_to_scene":false,"resource_name":"","device":16,"window_id":0,"alt_pressed":false,"shift_pressed":false,"ctrl_pressed":false,"meta_pressed":false,"pressed":false,"keycode":0,"physical_keycode":4194309,"key_label":0,"unicode":0,"location":0,"echo":false,"script":null)
+]
+}
 
 [rendering]
 

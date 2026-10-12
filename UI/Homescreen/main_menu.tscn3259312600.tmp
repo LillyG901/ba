@@ -1,0 +1,283 @@
+[gd_scene format=3 uid="uid://eea6vc2nlppt"]
+
+[ext_resource type="Script" uid="uid://cphl4fpwyr1c8" path="res://UI/Homescreen/start_level.gd" id="1_k4e3x"]
+[ext_resource type="Texture2D" uid="uid://b32ta3470yoqf" path="res://Assets/Play_Button_def.png" id="1_weymq"]
+[ext_resource type="Script" uid="uid://q3ipsod3sqea" path="res://UI/Homescreen/quit.gd" id="2_1hj1v"]
+[ext_resource type="Texture2D" uid="uid://c0svt35ey43fy" path="res://Assets/Play_Button_pres.png" id="2_bpxrm"]
+[ext_resource type="Script" uid="uid://di0vdlov450mv" path="res://UI/Homescreen/tutorial.gd" id="2_oaw5c"]
+[ext_resource type="Script" uid="uid://baaqal30x2hgd" path="res://UI/level_display.gd" id="3_lrnir"]
+[ext_resource type="Texture2D" uid="uid://0i3j6akw6624" path="res://Assets/Play_Button_hov.png" id="3_rtxin"]
+[ext_resource type="Script" uid="uid://ci4i0a8whgfuj" path="res://UI/coin_display.gd" id="4_b4ar4"]
+[ext_resource type="Script" uid="uid://bmvr4x0woelfb" path="res://UI/Homescreen/point_display.gd" id="4_d8sou"]
+[ext_resource type="Texture2D" uid="uid://ki5een5y30xd" path="res://Assets/Tutorial_Button_def.png" id="5_0r7gx"]
+[ext_resource type="Texture2D" uid="uid://b7vdhe85jju65" path="res://Assets/Tutorial_Button_pres.png" id="6_2xfkr"]
+[ext_resource type="Script" uid="uid://dw2c84jm85cir" path="res://UI/Homescreen/reset.gd" id="6_8gvju"]
+[ext_resource type="Texture2D" uid="uid://doqyydhpf28i1" path="res://Assets/Tutorial_Button_hov.png" id="7_3u61f"]
+[ext_resource type="Texture2D" uid="uid://78g78u7as0e2" path="res://Assets/Shop_Button_def.png" id="9_2upm5"]
+[ext_resource type="Texture2D" uid="uid://cvd2fyjxgj56y" path="res://Assets/Shop_Button_hov.png" id="10_vd356"]
+[ext_resource type="Texture2D" uid="uid://dmd01mll31r8n" path="res://Assets/Shop_Button_pres.png" id="11_utd84"]
+[ext_resource type="Texture2D" uid="uid://bqtrr5j23haqv" path="res://Assets/Quit_Button_def.png" id="12_2bhnj"]
+[ext_resource type="Texture2D" uid="uid://d28dpchqvgstg" path="res://Assets/Quit_Button_pres.png" id="13_17cpp"]
+[ext_resource type="Texture2D" uid="uid://bmwxmojpurcl3" path="res://Assets/Quit_Button_hov.png" id="14_meyjn"]
+[ext_resource type="Script" uid="uid://cti40ae7rx73w" path="res://UI/Homescreen/shop.gd" id="16_meyjn"]
+[ext_resource type="Texture2D" uid="uid://c50dskh7od7xy" path="res://Assets/S.png" id="20_3u61f"]
+[ext_resource type="Script" uid="uid://brspnlb7mjlve" path="res://Monster/Sprite_Color.gd" id="21_2upm5"]
+[ext_resource type="Texture2D" uid="uid://bm8n4urcdiner" path="res://Assets/A.png" id="22_vd356"]
+[ext_resource type="Texture2D" uid="uid://djw0qeghh3xi8" path="res://Assets/T.png" id="23_utd84"]
+[ext_resource type="Texture2D" uid="uid://8l5egtoe224y" path="res://Assets/deurate.png" id="24_2bhnj"]
+[ext_resource type="Texture2D" uid="uid://dejykm3x0st65" path="res://Assets/Wand.png" id="25_2upm5"]
+[ext_resource type="Texture2D" uid="uid://h5c6xmtkpegr" path="res://Assets/MagicHat.png" id="25_17cpp"]
+[ext_resource type="Texture2D" uid="uid://bnncroxfc1qrb" path="res://Assets/Schleim_death.png" id="26_2bhnj"]
+[ext_resource type="Texture2D" uid="uid://dnfph3qg6pihc" path="res://Assets/Schleim_grey.png" id="27_17cpp"]
+[ext_resource type="Texture2D" uid="uid://cwhfsnhhdg2ys" path="res://Assets/Schleim_Augen.png" id="28_meyjn"]
+[ext_resource type="Script" uid="uid://dgcnfjdpsc3pb" path="res://UI/Homescreen/cheat_input.gd" id="31_1p112"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_67u08"]
+bg_color = Color(0.45721465, 0.387075, 0.31647664, 1)
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_oaw5c"]
+texture = ExtResource("1_weymq")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_qfnw5"]
+texture = ExtResource("2_bpxrm")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_7fvmg"]
+texture = ExtResource("3_rtxin")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_duo5x"]
+texture = ExtResource("5_0r7gx")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_o645t"]
+texture = ExtResource("6_2xfkr")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_mcha0"]
+texture = ExtResource("7_3u61f")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_6klor"]
+texture = ExtResource("9_2upm5")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_xu7h2"]
+texture = ExtResource("11_utd84")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_daiek"]
+texture = ExtResource("10_vd356")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_hmirj"]
+texture = ExtResource("12_2bhnj")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_eypjy"]
+texture = ExtResource("13_17cpp")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_m627l"]
+texture = ExtResource("14_meyjn")
+
+[node name="MainMenu" type="Control" unique_id=2142075929]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="PanelContainer" type="PanelContainer" parent="." unique_id=843550104]
+layout_mode = 0
+offset_right = 1151.0
+offset_bottom = 651.0
+theme_override_styles/panel = SubResource("StyleBoxFlat_67u08")
+
+[node name="Title" type="Label" parent="." unique_id=798223163]
+visible = false
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.5
+anchor_top = 0.208
+anchor_right = 0.5
+anchor_bottom = 0.208
+offset_left = -576.0
+offset_top = 7.2160034
+offset_right = 576.0
+offset_bottom = 177.216
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_font_sizes/font_size = 100
+text = "deSATurate"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Reset" type="Button" parent="." unique_id=113938378]
+visible = false
+layout_mode = 0
+offset_left = 23.0
+offset_top = 16.0
+offset_right = 78.0
+offset_bottom = 47.0
+tooltip_text = "This button resets points, coins and level to 0,0,1 respectively.
+Any saved data is lost."
+text = "Reset
+"
+script = ExtResource("6_8gvju")
+
+[node name="CenterContainer" type="CenterContainer" parent="." unique_id=1835972644]
+layout_mode = 0
+offset_top = 284.0
+offset_right = 1151.0
+offset_bottom = 406.0
+
+[node name="HBoxContainer" type="HBoxContainer" parent="CenterContainer" unique_id=1241269316]
+layout_mode = 2
+theme_override_constants/separation = 100
+
+[node name="Level" type="Label" parent="CenterContainer/HBoxContainer" unique_id=1536841703 groups=["display_data"]]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.3254902, 0.27058825, 0.18431373, 1)
+theme_override_font_sizes/font_size = 30
+text = "Level:"
+horizontal_alignment = 1
+script = ExtResource("3_lrnir")
+
+[node name="points" type="Label" parent="CenterContainer/HBoxContainer" unique_id=1250987977 groups=["display_data"]]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.3254902, 0.27058825, 0.18431373, 1)
+theme_override_font_sizes/font_size = 30
+text = "Points:"
+horizontal_alignment = 1
+script = ExtResource("4_d8sou")
+
+[node name="coins" type="Label" parent="CenterContainer/HBoxContainer" unique_id=393113579 groups=["display_data"]]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.3254902, 0.27058825, 0.18431373, 1)
+theme_override_font_sizes/font_size = 30
+text = "Coins:"
+horizontal_alignment = 1
+script = ExtResource("4_b4ar4")
+
+[node name="CenterContainer2" type="CenterContainer" parent="." unique_id=510412972]
+layout_mode = 0
+offset_top = 288.0
+offset_right = 1155.0
+offset_bottom = 650.0
+
+[node name="GridContainer" type="GridContainer" parent="CenterContainer2" unique_id=32518705]
+layout_mode = 2
+theme_override_constants/h_separation = 30
+theme_override_constants/v_separation = 30
+columns = 4
+
+[node name="Play" type="Button" parent="CenterContainer2/GridContainer" unique_id=1346610230]
+custom_minimum_size = Vector2(96, 96)
+layout_mode = 2
+theme_override_font_sizes/font_size = 50
+theme_override_styles/normal = SubResource("StyleBoxTexture_oaw5c")
+theme_override_styles/pressed = SubResource("StyleBoxTexture_qfnw5")
+theme_override_styles/hover = SubResource("StyleBoxTexture_7fvmg")
+script = ExtResource("1_k4e3x")
+
+[node name="Tutorial" type="Button" parent="CenterContainer2/GridContainer" unique_id=754351918]
+custom_minimum_size = Vector2(96, 96)
+layout_mode = 2
+theme_override_font_sizes/font_size = 50
+theme_override_styles/normal = SubResource("StyleBoxTexture_duo5x")
+theme_override_styles/pressed = SubResource("StyleBoxTexture_o645t")
+theme_override_styles/hover = SubResource("StyleBoxTexture_mcha0")
+script = ExtResource("2_oaw5c")
+
+[node name="Shop" type="Button" parent="CenterContainer2/GridContainer" unique_id=937315186]
+custom_minimum_size = Vector2(96, 96)
+layout_mode = 2
+theme_override_font_sizes/font_size = 50
+theme_override_styles/normal = SubResource("StyleBoxTexture_6klor")
+theme_override_styles/pressed = SubResource("StyleBoxTexture_xu7h2")
+theme_override_styles/hover = SubResource("StyleBoxTexture_daiek")
+text = "
+"
+script = ExtResource("16_meyjn")
+
+[node name="Quit" type="Button" parent="CenterContainer2/GridContainer" unique_id=1210424591]
+custom_minimum_size = Vector2(96, 96)
+layout_mode = 2
+theme_override_font_sizes/font_size = 50
+theme_override_styles/normal = SubResource("StyleBoxTexture_hmirj")
+theme_override_styles/pressed = SubResource("StyleBoxTexture_eypjy")
+theme_override_styles/hover = SubResource("StyleBoxTexture_m627l")
+text = "
+"
+script = ExtResource("2_1hj1v")
+
+[node name="Decorations" type="Node2D" parent="." unique_id=2125665078]
+
+[node name="S" type="Sprite2D" parent="Decorations" unique_id=1641192782]
+position = Vector2(580.00006, 189)
+scale = Vector2(4.4606066, 3.990196)
+texture = ExtResource("20_3u61f")
+script = ExtResource("21_2upm5")
+
+[node name="A" type="Sprite2D" parent="Decorations" unique_id=684900093]
+position = Vector2(580.00006, 189)
+scale = Vector2(4.4606066, 3.990196)
+texture = ExtResource("22_vd356")
+script = ExtResource("21_2upm5")
+
+[node name="T" type="Sprite2D" parent="Decorations" unique_id=794917903]
+position = Vector2(580.00006, 189)
+scale = Vector2(4.4606066, 3.990196)
+texture = ExtResource("23_utd84")
+script = ExtResource("21_2upm5")
+
+[node name="deurate" type="Sprite2D" parent="Decorations" unique_id=884696143]
+position = Vector2(580.00006, 189)
+scale = Vector2(4.4606066, 3.990196)
+texture = ExtResource("24_2bhnj")
+
+[node name="Hat" type="Sprite2D" parent="Decorations" unique_id=2101196706]
+visible = false
+modulate = Color(0.6624523, 0.66245234, 0.66245216, 1)
+position = Vector2(1005, 487.99997)
+rotation = 0.12217305
+scale = Vector2(7, 7)
+texture = ExtResource("25_17cpp")
+
+[node name="wand" type="Sprite2D" parent="Decorations" unique_id=421700294]
+position = Vector2(970.99994, 449.99997)
+rotation = -0.4886922
+scale = Vector2(9, 9)
+texture = ExtResource("25_2upm5")
+
+[node name="Slime dead" type="Sprite2D" parent="Decorations" unique_id=367063230]
+position = Vector2(254, 534)
+rotation = 0.1308997
+scale = Vector2(5, 5)
+texture = ExtResource("26_2bhnj")
+hframes = 8
+frame = 7
+
+[node name="Slime alive" type="Sprite2D" parent="Decorations" unique_id=1640583990]
+position = Vector2(133.99998, 416.00003)
+rotation = -0.1308997
+scale = Vector2(7, 7)
+texture = ExtResource("27_17cpp")
+hframes = 8
+script = ExtResource("21_2upm5")
+
+[node name="eyes" type="Sprite2D" parent="Decorations/Slime alive" unique_id=1857760623]
+texture = ExtResource("28_meyjn")
+hframes = 8
+
+[node name="TextEdit" type="TextEdit" parent="." unique_id=995057163]
+visible = false
+layout_mode = 0
+offset_left = 17.0
+offset_top = 10.0
+offset_right = 1132.0
+offset_bottom = 89.0
+placeholder_text = "hello I'm for cheats :>"
+script = ExtResource("31_1p112")
+
+[node name="TextEdit2" type="TextEdit" parent="." unique_id=855320819]
+visible = false
+layout_mode = 0
+offset_left = 17.0
+offset_top = 10.0
+offset_right = 1132.0
+offset_bottom = 89.0
+placeholder_text = "hello I'm for cheats :>"
+script = ExtResource("31_1p112")

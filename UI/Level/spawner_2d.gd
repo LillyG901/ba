@@ -2,7 +2,14 @@ extends Node2D
 @export var mob_scene: PackedScene
 
 func _ready() -> void:
+	if GlobalVars.tutorial_mode:
+		spawn()
+	GlobalSignals.connect("finished_lvl_generation", spawn)
+	GlobalVars.gen_monster_string()
+
+func spawn():
 	spawn_monster(GlobalVars.monCount)
+
 
 func spawn_monster(count: int):
 	var x = 0
@@ -20,4 +27,4 @@ func spawn_monster(count: int):
 		mob.add_to_group("Mobs")
 		add_child(mob)
 	
-	GlobalVars.gen_monster_string()
+	

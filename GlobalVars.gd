@@ -75,43 +75,18 @@ var gen_monsters_randomly = true
 var lvl_seed = '1|1]1|1]0|1].1|0]0|0]1|1].0|0]1|1].'
 var negation = 'ᛵ '
 
+var spell_limit = false
 var max_spell_length = 12
+var cur_spell_length = 0
 var alphabet = 'ᚠᚣᚭᚱᚻᛃᛉᛋᛗᛝᛮᛱ'
 var full_alphabet = 'ᚠᚣᚭᚱᚻᛃᛉᛋᛗᛝᛮᛱ'
+
 func gen_monster_string():
 	if gen_monsters_randomly:
-		return gen_rnd_m_string()
+		return gen_seed_m_string(DifLvL.create_dif_lvl(curLevel))
 	else:
 		return gen_seed_m_string(lvl_seed)
-	
-func gen_rnd_m_string():
-	var gen_seed = ""
-	var runes = ""
-	var monsters = get_tree().get_nodes_in_group("Mobs")
-	for mon in monsters:
-		var curRunes = ""
-		var length = randi_range(1,3)
-		for i in range(length):
-			var neg = randi()%negation.length()
-			var alph = randi()%alphabet.length()
-			curRunes += negation[neg] + alphabet[alph]
-			if i < length-1:
-				curRunes +=  " "
-			runes += curRunes
-			gen_seed += str(neg) + '|' + str(alph) + "]"
-		var lbl = mon.find_child("Runes")
-		lbl.text = curRunes
-		gen_seed += "."
-	
-	if(SatSolver._solvable(SatSolver.convert_seed_to_formula(gen_seed, SatSolver.form_intern))):
-		print(seed)
-		GlobalVars.lvl_seed = gen_seed
-		#print(SatSolver.convert_seed_to_formula(seed, SatSolver.form_intern))
-		#print(SatSolver.convert_seed_to_formula(seed, SatSolver.form_display))
-		return runes
-	else:
-		print("unsolvable: " + SatSolver.convert_seed_to_formula(gen_seed, SatSolver.form_intern))
-		return gen_rnd_m_string()
+
 
 func gen_seed_m_string (input_seed: String):
 	var runes = ""
@@ -226,5 +201,6 @@ func reset_vars():
 							}
 	gen_monsters_randomly = true
 	notepad_hidden = false
+	spell_limit = false
 	max_spell_length = 12
-	
+	cur_spell_length = 0
