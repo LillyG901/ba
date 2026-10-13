@@ -21,6 +21,16 @@ func _pressed() -> void:
 	text_box.text = explanation[i]
 	numbering.text = str(i) + "/5"
 	
+	if i == 3:
+		#highlight spell_size
+		highlight.size = Vector2(210,33)
+		highlight.position = Vector2(90, 181)
+		highlight.show()
+	if i == 4:
+		#remove highlight
+		highlight.hide()
+	
+	
 	i += 1
 	if i > 5:
 		i = 1

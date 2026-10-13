@@ -61,15 +61,22 @@ func removeEmptyFromArray(a: Array) -> Array:
 	return newA
 
 func level_up():
-	curLevel += 1
+	if curLevel < 50:
+		curLevel += 1
+		
+		# some new point goal
+		last_lvl_points = points_for_lvl_up
+		points_for_lvl_up += 100
 	
-	# some new point goal
-	last_lvl_points = points_for_lvl_up
-	points_for_lvl_up += 100
+
+func level_down():
+	if curLevel > 1:
+		curLevel -= 1
+		
+		# some new point goal
+		points_for_lvl_up = last_lvl_points 
+		last_lvl_points -= 100
 	
-	#potentially adjust star times
-	
-	#add in new difficulty
 
 # monster generation
 var gen_monsters_randomly = true

@@ -257,8 +257,8 @@ func eval_solution_count(lvl: String):
 		var formula = GlobalVars.translate_glyph_to_alph(SatSolver.convert_seed_to_formula(lvl, SatSolver.form_intern))
 		var sol_c =  SatSolver._solution_count(formula, element, "")
 		total_solutions += sol_c[0]
-		sol_c[1] = sol_c[1].replace(" ", "")
-		var glyph_count_sol = sol_c[1].replace("ᛵ", "")
+		var glyph_count_sol = sol_c[1].replace(" ", "")
+		glyph_count_sol = sol_c[1].replace("ᛵ", "")
 		var glyph_count_cur = cur_shortest_solution.replace("ᛵ", "")
 		if sol_c[0] != 0 and len(glyph_count_sol) < len(glyph_count_cur):
 			cur_shortest_solution = GlobalVars.translate_alph_to_glyph(sol_c[1])

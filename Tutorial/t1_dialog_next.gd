@@ -38,13 +38,13 @@ func _pressed() -> void:
 		get_tree().call_group("Mobs", "remove_highlight")
 		#highlight buttons
 		highlight.size = Vector2(233,51)
-		highlight.position = Vector2(80, 323)
+		highlight.position = Vector2(80, 341)
 		highlight.show()
 		var x = 0
 	if i == 5:
 		#highlight white box
 		highlight.size = Vector2(233,91)
-		highlight.position = Vector2(26, 204)
+		highlight.position = Vector2(26, 222)
 		var x = 0
 	if i == 6:
 		highlight.hide()
@@ -52,8 +52,8 @@ func _pressed() -> void:
 		var x = 0
 	if i == 7:
 		#highlight wand
-		highlight.size = Vector2(90,91)
-		highlight.position = Vector2(282, 204)
+		highlight.size = Vector2(90,90)
+		highlight.position = Vector2(282, 222)
 		highlight.show()
 		var x = 0
 	if i == 8:

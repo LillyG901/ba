@@ -119,10 +119,10 @@ highlight = NodePath("../../../../../highlight")
 
 [node name="highlight" type="Panel" parent="." unique_id=2007105062]
 visible = false
-offset_left = 532.0
-offset_top = 516.0
-offset_right = 629.0
-offset_bottom = 540.0
+offset_left = 449.0
+offset_top = 510.0
+offset_right = 706.0
+offset_bottom = 541.0
 theme_override_styles/panel = SubResource("StyleBoxFlat_bf0ju")
 
 [node name="Win-Popup" type="Panel" parent="." unique_id=1277743274 node_paths=PackedStringArray("textbox", "highlight")]

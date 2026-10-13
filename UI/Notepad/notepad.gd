@@ -7,6 +7,9 @@ func _process(delta: float) -> void:
 		self.show()
 
 func _ready() -> void:
-	while !GlobalVars.level_created:
-		await get_tree().create_timer(0.001).timeout
-	GlobalSignals.emit_signal("level_start")
+	if GlobalVars.tutorial_mode:
+		GlobalSignals.emit_signal("level_start")
+	else:
+		while !GlobalVars.level_created:
+			await get_tree().create_timer(0.001).timeout
+		GlobalSignals.emit_signal("level_start")

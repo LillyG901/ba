@@ -8,7 +8,6 @@ func _ready() -> void:
 	GlobalVars.gen_monster_string()
 
 func spawn():
-	print("the signal goes through")
 	spawn_monster(GlobalVars.monCount)
 
 

@@ -33,48 +33,48 @@ func _pressed() -> void:
 	
 	if i == 2:
 		#highlight progress bar UI
-		highlight.size = Vector2(380,90)
-		highlight.position = Vector2(7, 9)
+		highlight.size = Vector2(387,93)
+		highlight.position = Vector2(2, 0)
 		highlight.show()
 	if i == 3:
 		#highlight progress bar upper threshold
-		highlight.size = Vector2(62,25)
-		highlight.position = Vector2(204, 52)
+		highlight.size = Vector2(136,25)
+		highlight.position = Vector2(122, 52)
 	if i == 4:
 		highlight.hide()
 	if i == 5:
 		#highlight timer
-		highlight.size = Vector2(164,29)
-		highlight.position = Vector2(955, 4)
+		highlight.size = Vector2(226,32)
+		highlight.position = Vector2(896, 0)
 		highlight.show()
 	if i == 7:
 		#highlight star-condition
-		highlight.size = Vector2(36,33)
-		highlight.position = Vector2(1117, 0)
+		highlight.size = Vector2(32,32)
+		highlight.position = Vector2(1119, 0)
 	if i == 8:
 		#remove highlight
 		highlight.hide()
 	if i == 9:
 		#highlight notepad
-		highlight.size = Vector2(1152,110)
-		highlight.position = Vector2(1, 540)
+		highlight.size = Vector2(1151,108)
+		highlight.position = Vector2(0, 540)
 		highlight.show()
 	if i == 10:
 		#highlight checkbox
-		highlight.size = Vector2(21,23)
-		highlight.position = Vector2(6, 561)
+		highlight.size = Vector2(30,30)
+		highlight.position = Vector2(8, 565)
 		#maybe click?
 	if i == 13:
 		#highlight add rows
-		highlight.size = Vector2(71,27)
-		highlight.position = Vector2(82, 559)
+		highlight.size = Vector2(89,30)
+		highlight.position = Vector2(103, 591)
 	if i == 14:
 		#remove highlight
 		highlight.hide()
 	if i == 15:
 		#highlight notepad handle
-		highlight.size = Vector2(97,24)
-		highlight.position = Vector2(532, 516)
+		highlight.size = Vector2(257,31)
+		highlight.position = Vector2(449, 510)
 		highlight.show()
 	if i == 16:
 		#remove highlight

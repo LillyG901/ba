@@ -67,3 +67,6 @@ func lose():
 		assignment_display.text = "A successful spell could have looked like this:\n" + SatSolver.SAT_assignment
 		#remove points/coins
 		GlobalVars.pointTotal -= 10
+		
+		if(GlobalVars.pointTotal < GlobalVars.last_lvl_points):
+			GlobalVars.level_down()
