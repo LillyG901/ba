@@ -1,6 +1,7 @@
 [gd_scene format=3 uid="uid://c86c4to57asun"]
 
 [ext_resource type="PackedScene" uid="uid://dbly2tht6fyic" path="res://UI/Level/Buttons.tscn" id="1_c57mx"]
+[ext_resource type="Texture2D" uid="uid://b1osn38v6ss1w" path="res://Assets/notepad_bar.png" id="2_8ib2m"]
 [ext_resource type="Script" uid="uid://bc0v5c0fr7uoo" path="res://UI/v_split_container.gd" id="2_agmiq"]
 [ext_resource type="PackedScene" uid="uid://idhkuv57jlsy" path="res://UI/Notepad/Notepad.tscn" id="2_ctdcu"]
 [ext_resource type="Texture2D" uid="uid://ki5een5y30xd" path="res://Assets/Tutorial_Button_def.png" id="2_yyky2"]
@@ -8,6 +9,9 @@
 [ext_resource type="Texture2D" uid="uid://b7vdhe85jju65" path="res://Assets/Tutorial_Button_pres.png" id="3_tsl48"]
 [ext_resource type="Texture2D" uid="uid://doqyydhpf28i1" path="res://Assets/Tutorial_Button_hov.png" id="4_8ib2m"]
 [ext_resource type="Script" uid="uid://bwkm6unc48lnw" path="res://UI/timer_help_button.gd" id="8_tsl48"]
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_4j2l5"]
+texture = ExtResource("2_8ib2m")
 
 [sub_resource type="CanvasItemMaterial" id="CanvasItemMaterial_67u08"]
 blend_mode = 2
@@ -35,9 +39,13 @@ offset_right = 1155.0
 offset_bottom = 650.0
 mouse_filter = 2
 theme_override_constants/separation = 30
-theme_override_constants/minimum_grab_thickness = 15
+theme_override_constants/minimum_grab_thickness = 1
 theme_override_constants/autohide = 0
+theme_override_styles/split_bar_background = SubResource("StyleBoxTexture_4j2l5")
 split_offsets = PackedInt32Array(510)
+dragger_visibility = 1
+drag_area_margin_begin = 450
+drag_area_margin_end = 450
 split_offset = 510
 script = ExtResource("2_agmiq")
 

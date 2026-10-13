@@ -20,7 +20,7 @@ func process_cheat():
 		if input[1] == "campaign":
 			enable_campaign()
 			self.placeholder_text = "Done :) Enter another or don't"
-		elif input[2] == "reset":
+		elif input[1] == "reset":
 			enable_reset.emit()
 			self.placeholder_text = "Done :) Enter another or don't"
 		else:

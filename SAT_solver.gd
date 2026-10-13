@@ -24,7 +24,7 @@ func convert_seed_to_formula(seed_str: String, dict: Dictionary):
 			if (int(symbols[0]) == 0):
 				formula += GlobalVars.negation[int(symbols[0])] + GlobalVars.alphabet[int(symbols[1])]
 			else:
-				formula += GlobalVars.alphabet[int(symbols[1])]
+				formula += GlobalVars.alphabet.split("")[int(symbols[1])]
 			formula += dict["or"]
 		formula = formula.trim_suffix(dict["or"])
 		if !lonely:
@@ -130,5 +130,22 @@ func _solution_count(formula: String, alphabet: String, solution: String):
 	elif (f_false_shortened == "FALSE"):
 		return _solution_count(f_true_shortened, alphabet, solution + curLetter+ " ")
 	else:
-		return (_solution_count(f_true_shortened, alphabet, solution + curLetter+ " ") +
-		_solution_count(f_false_shortened, alphabet, solution + "~" + curLetter+ " "))
+		var sol_array = [0, "ABCDEFGHIJKL"]
+		var sol_left = _solution_count(f_true_shortened, alphabet, solution + curLetter+ " ")
+		var sol_right = _solution_count(f_false_shortened, alphabet, solution + "~" + curLetter+ " ")
+		
+		sol_array[0] =  sol_left[0] + sol_right[0]
+		
+		if sol_left[0] != 0:
+			if sol_right[0] != 0:
+				if len(sol_left[1]) < len(sol_right[1]):
+					sol_array[1] = sol_left[1]
+				else:
+					sol_array[1] = sol_right[1]
+			else:
+				sol_array[1] = sol_left[1]
+		else:
+			sol_array[1] = sol_right[1]
+		
+		
+		return sol_array

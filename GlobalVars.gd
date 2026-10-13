@@ -4,6 +4,8 @@ var won = true
 var tutorial_mode = false
 var notepad_hidden = false
 var streak = 0
+var level_created = false
+
 
 var spell = ""
 var spellMap = { "A": 0, "~A": 0, 
@@ -204,3 +206,4 @@ func reset_vars():
 	spell_limit = false
 	max_spell_length = 12
 	cur_spell_length = 0
+	level_created = false

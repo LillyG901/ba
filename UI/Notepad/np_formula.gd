@@ -3,16 +3,17 @@ extends GridContainer
 var clause_count = 0
 
 func _ready() -> void:
+	GlobalSignals.connect("level_start", start_notepad_generation)
+
+func start_notepad_generation():
 	# create alphabet labels
-	
-	await get_tree().create_timer(0.01).timeout
 	var formula = SatSolver.convert_seed_to_formula(GlobalVars.lvl_seed, SatSolver.form_display)
 	format(formula)
 	self.columns = clause_count
 	
 	# create checkboxes
 	create_checkboxes()
-	
+
 
 func create_checkboxes():
 	for i in range(clause_count):

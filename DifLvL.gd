@@ -25,6 +25,9 @@ var cur_overlap_count = 0
 var cur_solution_count = 0
 var cur_total_glyphs = 0
 
+# variables for loading screen
+var it = 0
+var reps = 100
 
 # level creator
 ## create Level -> setup  monCount,maxSpellLength, maxspellLengthactive; call gen_rnd_m_string (move here)
@@ -36,39 +39,67 @@ var cur_total_glyphs = 0
 ## reset Vars in here
 ## return level -> called in GlobalVars insteadof gen_rnd_m_string
 func create_dif_lvl(difficulty: int) -> String:
-	cur_mon_count = randi_range(1,10)
-	var spell_modif = randi()%2
-	if spell_modif == 1:
-		cur_max_spell_len_active = true
+	var lvl_alph = GlobalVars.full_alphabet.substr(0, (int(difficulty/5) + 1)%12 + 1)
+	GlobalVars.alphabet = lvl_alph
+	GlobalVars.active_buttons(lvl_alph)
+	var min_mons = 1
+	var max_mons = 10
+	reps = 100
+	if (len(GlobalVars.alphabet) > 10):
+		min_mons = 8
+		reps = 15
+		
+	if (len(GlobalVars.alphabet) < 4):
+		max_mons = 5
 	
-	lvl_str = gen_rnd_m_seed(cur_mon_count)
-	var cur_dif = eval_lvl(lvl_str)
+	var cur_dif = 0
+	while(true):
+		
+		cur_mon_count = randi_range(min_mons,max_mons)
+		var spell_modif = randi()%2
+		if spell_modif == 1:
+			cur_max_spell_len_active = true
+		
+		lvl_str = gen_rnd_m_seed(cur_mon_count)
+		cur_dif = eval_lvl(lvl_str)
+		print("this lvl is scored:" + str(cur_dif))
+		update_best_vals()
+		reset_cur_vars()
+		
+		if (abs(difficulty-cur_dif) < 5):
+			break
+	
 	cur_max_spell_len = cur_shortest_possible_spell + 2
-	update_best_vals()
-	var i = 0 
-	while i < 100:
-		i += 1
+	it = 0 
+	while it < reps:
+		it += 1
+		print(it)
 		#reset_cur_vars()
-		var mutated_lvl = mutate(difficulty - cur_dif)
+		var mutated_lvl = mutate(difficulty - cur_dif, lvl_str)
 		var mutated_dif = eval_lvl(mutated_lvl)
 		if abs(mutated_dif-difficulty) < abs(cur_dif-difficulty):
 			lvl_str = mutated_lvl
 			cur_dif = mutated_dif
 			update_best_vals()
+			reset_cur_vars()
 		#print("difficulty" + str(cur_dif))
-		if cur_dif == difficulty:
+		if cur_dif <= difficulty + 1 and cur_dif >= difficulty - 1:
 			break
 	
-	print("It took "+ str(i) + " mutations to generate this nice level :D")
+	
+	print("It took "+ str(it) + " mutations to generate this nice level :D: " + lvl_str)
+	
 	print("It has difficulty: "+ str(cur_dif) + ". It should have had: " + str(difficulty))
 	
 	GlobalVars.monCount = best_mon_count
+	
 	GlobalVars.max_spell_length = best_max_spell_len
 	GlobalVars.spell_limit = best_max_spell_len_active
 	
 	SatSolver.SAT_assignment = best_shortest_solution
 	reset_vars()
 	GlobalSignals.emit_signal("finished_lvl_generation")
+	GlobalVars.level_created = true
 	
 	return lvl_str
 
@@ -97,7 +128,7 @@ func gen_rnd_m_seed(mon_count: int):
 		gen_seed += "."
 	
 	if(SatSolver._solvable(SatSolver.convert_seed_to_formula(gen_seed, SatSolver.form_intern))):
-		print(seed)
+		print(gen_seed)
 		GlobalVars.lvl_seed = gen_seed
 		return gen_seed
 	else:
@@ -108,11 +139,17 @@ func get_score() -> int:
 	var score = 0
 	var alphabet_length = len(GlobalVars.alphabet)
 	
-	# range 1-13, all monster related attributes
-	score += (cur_mon_count - (cur_tautology_count + cur_single_glyph_mon_count)) + cur_max_glyphs_per_mon
+	# range 1-23, all monster related attributes
+	score += (cur_mon_count - (cur_tautology_count + cur_single_glyph_mon_count))*2 + cur_max_glyphs_per_mon
+	
+	# range 0-10, alphabet 
+	score += alphabet_length - 2
+	
+	
 	#print("monscore" + str(score))
 	# range 0-11, spell-length related attributes
 	score += ((alphabet_length-1) - (cur_max_spell_len - cur_shortest_possible_spell))*int(cur_max_spell_len_active)
+	#score += *(1-int(cur_max_spell_len_active))
 	#print("+spell_score" + str(score))
 	
 	# range 0-16, overlaps 
@@ -127,7 +164,7 @@ func get_score() -> int:
 	var solution_percent = cur_solution_count/(pow(3, alphabet_length))
 	if solution_percent >= 0.8:
 		solution_percent = 1
-	elif solution_percent <= 0.2:
+	if solution_percent <= 0.2:
 		solution_percent = 1-solution_percent
 	elif cur_solution_count == 1:
 		solution_percent = 0
@@ -221,11 +258,9 @@ func eval_solution_count(lvl: String):
 		var sol_c =  SatSolver._solution_count(formula, element, "")
 		total_solutions += sol_c[0]
 		sol_c[1] = sol_c[1].replace(" ", "")
-		if sol_c[1] != "" and len(sol_c[1]) <= len(cur_shortest_solution):
-			cur_shortest_solution = GlobalVars.translate_alph_to_glyph(sol_c[1])
-			#print("shortest sol: " + cur_shortest_solution)
-			cur_shortest_possible_spell = len(sol_c[1]) - 1
-		if sol_c[1] == "" and sol_c[0] != 0:
+		var glyph_count_sol = sol_c[1].replace("ᛵ", "")
+		var glyph_count_cur = cur_shortest_solution.replace("ᛵ", "")
+		if sol_c[0] != 0 and len(glyph_count_sol) < len(glyph_count_cur):
 			cur_shortest_solution = GlobalVars.translate_alph_to_glyph(sol_c[1])
 			#print("shortest sol: " + cur_shortest_solution)
 			cur_shortest_possible_spell = len(sol_c[1]) - 1
@@ -261,43 +296,51 @@ func create_all_substrings(input_string: String) -> Array:
 ### add/remove overlaps					-/+					(this could change solvability)
 ### add/remove spell_length				--/++				(ensure length >= min_length)
 ### turn spell_limit on/off				+++/---				(set spell limit to min +2)
-func mutate(difficulty_modifier: int) -> String:
-	var mons = lvl_str.split(".")
+func mutate(difficulty_modifier: int, lvl: String) -> String:
+	var mons = lvl.split(".")
 	mons.erase("")
 	var new_lvl_seed = ""
+	if len(mons) == 0:
+		return lvl
 	# check addablity/removability
 	
 	var probability = randi()%100 + 1
 	var mut_probability = randi()%100 + 1
 	
-	if difficulty_modifier > 10:
+	if difficulty_modifier > 3:
+		probability -= difficulty_modifier
+		if (mut_probability > 75):
+			new_lvl_seed = significantly_harder(mons, probability)
+			new_lvl_seed = mutate(difficulty_modifier, lvl)
+		elif (mut_probability > 90):
+			new_lvl_seed = significantly_harder(mons, probability)
+		else:
+			new_lvl_seed = slightly_harder(mons, probability)
+	elif difficulty_modifier > 0:
 		probability -= difficulty_modifier
 		if (mut_probability > 50):
-			new_lvl_seed = significantly_harder(mons, probability)
-		else:
-			new_lvl_seed = slightly_harder(mons, probability)
-	elif difficulty_modifier <= 10 and difficulty_modifier > 0:
-		probability -= difficulty_modifier
-		if (mut_probability > 30):
 			new_lvl_seed = slightly_harder(mons, probability)
 		else:
 			new_lvl_seed = significantly_harder(mons, probability)
-	elif difficulty_modifier > -10:
+	elif difficulty_modifier > -3:
 		probability += difficulty_modifier
-		if (mut_probability > 30):
+		if (mut_probability > 75):
 			new_lvl_seed = slightly_easier(mons, probability)
 		else:
 			new_lvl_seed = significantly_easier(mons, probability)
 	else:
 		probability += difficulty_modifier
-		if (mut_probability > 50):
+		if (mut_probability > 75):
+			new_lvl_seed = significantly_easier(mons, probability)
+			new_lvl_seed = mutate(difficulty_modifier, lvl)
+		elif (mut_probability > 90):
 			new_lvl_seed = significantly_easier(mons, probability)
 		else:
 			new_lvl_seed = slightly_easier(mons, probability)
 	
 	var solvable = SatSolver._solvable(SatSolver.convert_seed_to_formula(new_lvl_seed, SatSolver.form_intern))
 	if !solvable:
-		return lvl_str
+		return lvl
 	else:
 		# check nr of solutions 
 		# potentially mess with spell length
@@ -305,7 +348,7 @@ func mutate(difficulty_modifier: int) -> String:
 		return new_lvl_seed
 
 func slightly_easier(mons: Array, prob: int) -> String:
-	var new_lvl_str = ""
+	var new_lvl_str = lvl_str 
 	if prob < 25:
 		new_lvl_str = _add_overlap(mons)
 	elif prob < 50:
@@ -318,7 +361,7 @@ func slightly_easier(mons: Array, prob: int) -> String:
 	return new_lvl_str
 
 func significantly_easier(mons: Array, prob: int)-> String:
-	var new_lvl_str = ""
+	var new_lvl_str = lvl_str
 	if prob < 50:
 		if best_mon_count > 1:
 			new_lvl_str = _rem_rnd_mon(mons)
@@ -329,9 +372,8 @@ func significantly_easier(mons: Array, prob: int)-> String:
 			new_lvl_str = _add_one_glyph_mon(lvl_str)
 	return new_lvl_str
 
-
 func slightly_harder(mons: Array, prob: int)-> String:
-	var new_lvl_str = ""
+	var new_lvl_str = lvl_str
 	if prob < 25:
 		new_lvl_str = _rem_overlap(mons)
 	elif prob < 50:
@@ -345,7 +387,7 @@ func slightly_harder(mons: Array, prob: int)-> String:
 
 func significantly_harder(mons: Array, prob: int)-> String:
 	
-	var new_lvl_str = ""
+	var new_lvl_str = lvl_str
 	if prob < 25:
 		if best_mon_count < 10:
 			new_lvl_str = _add_rnd_mon(lvl_str)
@@ -359,86 +401,101 @@ func significantly_harder(mons: Array, prob: int)-> String:
 		if(best_shortest_possible_spell > best_max_glyphs_per_mon):
 			cur_max_glyphs_per_mon = best_max_glyphs_per_mon - 1
 	return new_lvl_str
-	
-	
-	
-	#adjust spell length
+
 
 func _rem_tautology(monsters: Array) -> String:
-	var tautology_found = false
-	var new_lvl_string = ""
-	for mon in monsters:
-		var glyphs = mon.split("]")
-		glyphs.erase("")
-		var mon_string = str(mon) + "."
-		if !tautology_found:
-			while len(glyphs) > 0:
-				var cur_glyph = glyphs[0]
-				var cur_sign = cur_glyph[0]
-				glyphs.erase(cur_glyph)
-				cur_glyph = cur_glyph.split("|")
-				for glyph in glyphs:
-					glyph = glyph.split("|")
-					if glyph[0]!= cur_sign:
-						if glyph[1] == cur_glyph[1]:
-							tautology_found = true
-							mon_string = ""
-		new_lvl_string += mon_string
-	cur_mon_count -= 1
-	return new_lvl_string
+	if cur_mon_count > 1:
+		var tautology_found = false
+		var new_lvl_string = ""
+		for mon in monsters:
+			var glyphs = mon.split("]")
+			glyphs.erase("")
+			var mon_string = str(mon) + "."
+			if !tautology_found:
+				while len(glyphs) > 0:
+					var cur_glyph = glyphs[0]
+					var cur_sign = cur_glyph[0]
+					glyphs.erase(cur_glyph)
+					cur_glyph = cur_glyph.split("|")
+					for glyph in glyphs:
+						glyph = glyph.split("|")
+						if glyph[0]!= cur_sign:
+							if glyph[1] == cur_glyph[1]:
+								tautology_found = true
+								mon_string = ""
+			new_lvl_string += mon_string
+		cur_mon_count -= 1
+		return new_lvl_string
+	else:
+		return lvl_str
 func _add_tautology(lvl: String) -> String:
-	var length = randi()%2 + 2
-	var new_lvl_string = lvl
-	var neg = randi()%GlobalVars.negation.length()
-	var alph = randi()%GlobalVars.alphabet.length()
-	new_lvl_string += str(neg) + '|' + str(alph) + "]"
-	neg = 1 - neg
-	new_lvl_string += str(neg) + '|' + str(alph) + "]"
-	if length == 3:
-		neg = randi()%GlobalVars.negation.length()
-		alph = randi()%GlobalVars.alphabet.length()
-		new_lvl_string += str(neg) + '|' + str(alph) + "]"
-	new_lvl_string += "."
-	return new_lvl_string
-func _rem_rnd_mon(monsters: Array) -> String:
-	var new_lvl_string = ""
-	var i = randi()%len(monsters)
-	var j = 0
-	for mon in monsters:
-		if i == j:
-			new_lvl_string += ""
-		else:
-			new_lvl_string += str(mon) + "."
-		j += 1
-	return new_lvl_string
-func _add_rnd_mon(lvl: String) -> String:
-	var length = randi()%3 + 1
-	var new_lvl_string = lvl
-	for i in range(length):
+	if cur_mon_count < 10:
+		var length = randi()%2 + 2
+		var new_lvl_string = lvl
 		var neg = randi()%GlobalVars.negation.length()
 		var alph = randi()%GlobalVars.alphabet.length()
 		new_lvl_string += str(neg) + '|' + str(alph) + "]"
-	new_lvl_string += "."
-	return new_lvl_string
+		neg = 1 - neg
+		new_lvl_string += str(neg) + '|' + str(alph) + "]"
+		if length == 3:
+			neg = randi()%GlobalVars.negation.length()
+			alph = randi()%GlobalVars.alphabet.length()
+			new_lvl_string += str(neg) + '|' + str(alph) + "]"
+		new_lvl_string += "."
+		return new_lvl_string
+	else:
+		return lvl_str
+func _rem_rnd_mon(monsters: Array) -> String:
+	if cur_mon_count > 1:
+		var new_lvl_string = ""
+		var i = randi()%len(monsters)
+		var j = 0
+		for mon in monsters:
+			if i == j:
+				new_lvl_string += ""
+			else:
+				new_lvl_string += str(mon) + "."
+			j += 1
+		return new_lvl_string
+	else:
+		return lvl_str
+func _add_rnd_mon(lvl: String) -> String:
+	if cur_mon_count < 10:
+		var length = randi()%3 + 1
+		var new_lvl_string = lvl
+		for i in range(length):
+			var neg = randi()%GlobalVars.negation.length()
+			var alph = randi()%GlobalVars.alphabet.length()
+			new_lvl_string += str(neg) + '|' + str(alph) + "]"
+		new_lvl_string += "."
+		return new_lvl_string
+	else:
+		return lvl_str
 func _rem_one_glyph_mon(monsters: Array) -> String:
-	var new_lvl_string = ""
-	var one_glyph_mon_found = false
-	for mon in monsters:
-		var mon_str = str(mon) + "."
-		if !one_glyph_mon_found:
-			var mon_parts = mon.split("]")
-			if len(mon_parts) == 2:
-				one_glyph_mon_found = true
-				mon_str = ""
-		new_lvl_string += mon_str
-	return new_lvl_string
+	if cur_mon_count > 1:
+		var new_lvl_string = ""
+		var one_glyph_mon_found = false
+		for mon in monsters:
+			var mon_str = str(mon) + "."
+			if !one_glyph_mon_found:
+				var mon_parts = mon.split("]")
+				if len(mon_parts) == 2:
+					one_glyph_mon_found = true
+					mon_str = ""
+			new_lvl_string += mon_str
+		return new_lvl_string
+	else:
+		return lvl_str
 func _add_one_glyph_mon(lvl: String) -> String:
-	var new_lvl_string = lvl
-	var neg = randi()%GlobalVars.negation.length()
-	var alph = randi()%GlobalVars.alphabet.length()
-	new_lvl_string += str(neg) + '|' + str(alph) + "]"
-	new_lvl_string += "."
-	return new_lvl_string
+	if cur_mon_count < 10:
+		var new_lvl_string = lvl
+		var neg = randi()%GlobalVars.negation.length()
+		var alph = randi()%GlobalVars.alphabet.length()
+		new_lvl_string += str(neg) + '|' + str(alph) + "]"
+		new_lvl_string += "."
+		return new_lvl_string
+	else:
+		return lvl_str
 func _rem_rnd_glyph(monsters: Array) -> String:
 	var new_lvl_string = ""
 	var i = randi()%len(monsters)

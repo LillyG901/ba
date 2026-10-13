@@ -8,6 +8,7 @@ func _ready() -> void:
 	GlobalVars.gen_monster_string()
 
 func spawn():
+	print("the signal goes through")
 	spawn_monster(GlobalVars.monCount)
 
 
@@ -26,5 +27,4 @@ func spawn_monster(count: int):
 		mob.position = Vector2(x,y)
 		mob.add_to_group("Mobs")
 		add_child(mob)
-	
 	

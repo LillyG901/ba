@@ -19,7 +19,7 @@
 [ext_resource type="Texture2D" uid="uid://jradqbw06aq1" path="res://Assets/Redo_Button_def.png" id="18_7b8s6"]
 [ext_resource type="Texture2D" uid="uid://dhil34njc41vk" path="res://Assets/Redo_Button_pres.png" id="19_knb8u"]
 [ext_resource type="Texture2D" uid="uid://b3vct4mw2qmm" path="res://Assets/Redo_Button_hov.png" id="20_au5cs"]
-[ext_resource type="Script" uid="uid://cfhbi5f2x0xdr" path="res://Tutorial/tutorial1_reset.gd" id="21_fagbt"]
+[ext_resource type="Script" uid="uid://26eqylnoh3ii" path="res://Tutorial/tut_6.gd" id="20_ubhcr"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_67u08"]
 bg_color = Color(0.3254902, 0.27058825, 0.18431373, 0.67058825)
@@ -55,7 +55,7 @@ script = ExtResource("6_6ime0")
 [node name="PanelContainer" type="PanelContainer" parent="." unique_id=470642483]
 offset_left = 435.0
 offset_top = 235.0
-offset_right = 1133.0
+offset_right = 1183.0
 offset_bottom = 512.0
 theme_override_styles/panel = SubResource("StyleBoxFlat_67u08")
 
@@ -200,4 +200,4 @@ texture_normal = ExtResource("18_7b8s6")
 texture_pressed = ExtResource("19_knb8u")
 texture_hover = ExtResource("20_au5cs")
 stretch_mode = 0
-script = ExtResource("21_fagbt")
+script = ExtResource("20_ubhcr")

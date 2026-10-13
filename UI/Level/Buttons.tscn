@@ -3,6 +3,7 @@
 [ext_resource type="Script" uid="uid://d0d1tm1vi25uq" path="res://UI/Level/wand.gd" id="1_8q3qi"]
 [ext_resource type="Script" uid="uid://b1htksko08oka" path="res://UI/Level/button.gd" id="1_8vfpr"]
 [ext_resource type="Script" uid="uid://bc24cifkveoad" path="res://UI/Level/UI.gd" id="1_um1pq"]
+[ext_resource type="Script" uid="uid://btnq7jwv3uwgo" path="res://UI/Level/max_spell_display.gd" id="2_321o5"]
 [ext_resource type="PackedScene" uid="uid://c76d0i43wkbo2" path="res://Level End/Win-Screen.tscn" id="2_p01ln"]
 [ext_resource type="Texture2D" uid="uid://bsa1f11m53qo3" path="res://Assets/Wand_Button_hov.png" id="2_yjt7i"]
 [ext_resource type="Texture2D" uid="uid://cdh31ill0grpl" path="res://Assets/Wand_Button_def.png" id="3_70bp7"]
@@ -84,10 +85,20 @@ layout_mode = 2
 [node name="VBoxContainer" type="VBoxContainer" parent="Background/CenterContainer" unique_id=12691308]
 layout_mode = 2
 
+[node name="MarginContainer" type="MarginContainer" parent="Background/CenterContainer/VBoxContainer" unique_id=830896854]
+layout_mode = 2
+theme_override_constants/margin_top = 30
+
+[node name="Label" type="Label" parent="Background/CenterContainer/VBoxContainer/MarginContainer" unique_id=1862818419]
+layout_mode = 2
+text = "i am the spell display"
+horizontal_alignment = 1
+script = ExtResource("2_321o5")
+
 [node name="display" type="MarginContainer" parent="Background/CenterContainer/VBoxContainer" unique_id=1715974828]
 layout_mode = 2
 theme_override_constants/margin_left = 10
-theme_override_constants/margin_top = 30
+theme_override_constants/margin_top = 10
 theme_override_constants/margin_bottom = 30
 
 [node name="HBoxContainer" type="HBoxContainer" parent="Background/CenterContainer/VBoxContainer/display" unique_id=1013744028]

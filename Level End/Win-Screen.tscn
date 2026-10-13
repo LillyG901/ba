@@ -18,6 +18,7 @@
 [ext_resource type="Texture2D" uid="uid://dejykm3x0st65" path="res://Assets/Wand.png" id="15_hg22b"]
 [ext_resource type="Texture2D" uid="uid://cnjiwc6y7cui3" path="res://Assets/speechBubble.png" id="16_37jrd"]
 [ext_resource type="Texture2D" uid="uid://baiutsmbbc2vq" path="res://Assets/StarAnim.png" id="17_f715y"]
+[ext_resource type="Script" uid="uid://dv4qwujlf3c05" path="res://level_load_bar.gd" id="19_pml03"]
 
 [sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_67u08"]
 
@@ -149,6 +150,9 @@ _data = {
 &"star3": SubResource("Animation_f715y")
 }
 
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_67u08"]
+bg_color = Color(0.6627451, 0.5568628, 0.39215687, 1)
+
 [node name="WinScreen" type="Node2D" unique_id=1642958739]
 
 [node name="Panel2" type="Panel" parent="." unique_id=591241133]
@@ -178,7 +182,7 @@ offset_bottom = 644.0
 layout_mode = 2
 theme_override_constants/separation = 30
 
-[node name="Next" type="Button" parent="CenterContainer/HBoxContainer" unique_id=179752100]
+[node name="Next" type="Button" parent="CenterContainer/HBoxContainer" unique_id=179752100 node_paths=PackedStringArray("loading_display")]
 custom_minimum_size = Vector2(96, 96)
 layout_mode = 2
 theme_override_font_sizes/font_size = 28
@@ -186,6 +190,7 @@ theme_override_styles/normal = SubResource("StyleBoxTexture_weymq")
 theme_override_styles/pressed = SubResource("StyleBoxTexture_bpxrm")
 theme_override_styles/hover = SubResource("StyleBoxTexture_rtxin")
 script = ExtResource("4_x1lge")
+loading_display = NodePath("../../../Loading_display")
 
 [node name="Main Menu" type="Button" parent="CenterContainer/HBoxContainer" unique_id=39727204]
 custom_minimum_size = Vector2(96, 96)
@@ -289,5 +294,24 @@ autowrap_mode = 2
 horizontal_alignment = 1
 vertical_alignment = 1
 script = ExtResource("1_gxyso")
+
+[node name="Loading_display" type="ProgressBar" parent="." unique_id=1777691684]
+visible = false
+offset_left = 24.0
+offset_top = 621.0
+offset_right = 382.0
+offset_bottom = 639.0
+theme_override_font_sizes/font_size = 10
+theme_override_styles/fill = SubResource("StyleBoxFlat_67u08")
+script = ExtResource("19_pml03")
+
+[node name="Label" type="Label" parent="Loading_display" unique_id=2083049514]
+layout_mode = 0
+offset_left = 4.0
+offset_top = -17.0
+offset_right = 356.0
+offset_bottom = 6.0
+theme_override_font_sizes/font_size = 14
+text = "Generating next level... "
 
 [connection signal="animation_finished" from="Points_gained_lost/stardisplay/AnimationPlayer" to="Points_gained_lost" method="_on_animation_player_animation_finished"]

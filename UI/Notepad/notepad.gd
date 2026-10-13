@@ -5,3 +5,8 @@ func _process(delta: float) -> void:
 		self.hide()
 	else:
 		self.show()
+
+func _ready() -> void:
+	while !GlobalVars.level_created:
+		await get_tree().create_timer(0.001).timeout
+	GlobalSignals.emit_signal("level_start")

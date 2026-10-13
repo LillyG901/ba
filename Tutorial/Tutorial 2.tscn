@@ -20,7 +20,7 @@
 [ext_resource type="Texture2D" uid="uid://jradqbw06aq1" path="res://Assets/Redo_Button_def.png" id="18_sh7t6"]
 [ext_resource type="Texture2D" uid="uid://dhil34njc41vk" path="res://Assets/Redo_Button_pres.png" id="19_ttdqs"]
 [ext_resource type="Texture2D" uid="uid://b3vct4mw2qmm" path="res://Assets/Redo_Button_hov.png" id="20_xnyqf"]
-[ext_resource type="Script" uid="uid://cfhbi5f2x0xdr" path="res://Tutorial/tutorial1_reset.gd" id="21_xmxt6"]
+[ext_resource type="Script" uid="uid://cipx60mau2y5f" path="res://Tutorial/tut_2.gd" id="21_fvis6"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_0g8e4"]
 bg_color = Color(0.45882353, 0.3882353, 0.31764707, 1)
@@ -209,4 +209,4 @@ texture_normal = ExtResource("18_sh7t6")
 texture_pressed = ExtResource("19_ttdqs")
 texture_hover = ExtResource("20_xnyqf")
 stretch_mode = 0
-script = ExtResource("21_xmxt6")
+script = ExtResource("21_fvis6")

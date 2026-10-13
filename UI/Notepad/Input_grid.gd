@@ -3,14 +3,15 @@ extends GridContainer
 var letter_count = 0
 
 func _ready() -> void:
-	# create alphabet labels
-	await get_tree().create_timer(0.01).timeout
+	GlobalSignals.connect("level_start", start_notepad_generation)
+
+func start_notepad_generation():
+		# create alphabet labels
 	format(GlobalVars.alphabet)
 	self.columns = letter_count
 	
 	# create checkboxes
 	create_checkboxes()
-	
 
 func create_checkboxes():
 	for i in range(letter_count):

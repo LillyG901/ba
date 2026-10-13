@@ -31,6 +31,7 @@
 [ext_resource type="Texture2D" uid="uid://dnfph3qg6pihc" path="res://Assets/Schleim_grey.png" id="27_17cpp"]
 [ext_resource type="Texture2D" uid="uid://cwhfsnhhdg2ys" path="res://Assets/Schleim_Augen.png" id="28_meyjn"]
 [ext_resource type="Script" uid="uid://dgcnfjdpsc3pb" path="res://UI/Homescreen/cheat_input.gd" id="31_1p112"]
+[ext_resource type="Script" uid="uid://dv4qwujlf3c05" path="res://level_load_bar.gd" id="32_rrs42"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_67u08"]
 bg_color = Color(0.45721465, 0.387075, 0.31647664, 1)
@@ -70,6 +71,9 @@ texture = ExtResource("13_17cpp")
 
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_m627l"]
 texture = ExtResource("14_meyjn")
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_knevf"]
+bg_color = Color(0.3254902, 0.27058825, 0.18431373, 1)
 
 [node name="MainMenu" type="Control" unique_id=2142075929]
 layout_mode = 3
@@ -163,7 +167,7 @@ theme_override_constants/h_separation = 30
 theme_override_constants/v_separation = 30
 columns = 4
 
-[node name="Play" type="Button" parent="CenterContainer2/GridContainer" unique_id=1346610230]
+[node name="Play" type="Button" parent="CenterContainer2/GridContainer" unique_id=1346610230 node_paths=PackedStringArray("loading_display")]
 custom_minimum_size = Vector2(96, 96)
 layout_mode = 2
 theme_override_font_sizes/font_size = 50
@@ -171,6 +175,7 @@ theme_override_styles/normal = SubResource("StyleBoxTexture_oaw5c")
 theme_override_styles/pressed = SubResource("StyleBoxTexture_qfnw5")
 theme_override_styles/hover = SubResource("StyleBoxTexture_7fvmg")
 script = ExtResource("1_k4e3x")
+loading_display = NodePath("../../../Loading_display")
 
 [node name="Tutorial" type="Button" parent="CenterContainer2/GridContainer" unique_id=754351918]
 custom_minimum_size = Vector2(96, 96)
@@ -271,5 +276,27 @@ offset_right = 1132.0
 offset_bottom = 89.0
 placeholder_text = "hello I'm for cheats :>"
 script = ExtResource("31_1p112")
+
+[node name="Loading_display" type="ProgressBar" parent="." unique_id=1667962563]
+visible = false
+layout_mode = 0
+offset_left = 396.0
+offset_top = 549.0
+offset_right = 754.0
+offset_bottom = 567.0
+theme_override_colors/font_color = Color(0.6627451, 0.5568628, 0.39215687, 1)
+theme_override_font_sizes/font_size = 10
+theme_override_styles/fill = SubResource("StyleBoxFlat_knevf")
+script = ExtResource("32_rrs42")
+
+[node name="Label" type="Label" parent="Loading_display" unique_id=2070286997]
+layout_mode = 0
+offset_left = 4.0
+offset_top = -17.0
+offset_right = 356.0
+offset_bottom = 6.0
+theme_override_colors/font_color = Color(0.6627451, 0.5568628, 0.39215687, 1)
+theme_override_font_sizes/font_size = 14
+text = "Generating next level... "
 
 [connection signal="enable_reset" from="TextEdit" to="Reset" method="_on_text_edit_enable_reset"]

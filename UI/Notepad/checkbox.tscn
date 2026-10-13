@@ -2,6 +2,9 @@
 
 [ext_resource type="Script" uid="uid://dq7dyhdvxxbq5" path="res://UI/Notepad/checkbox.gd" id="1_exwdx"]
 [ext_resource type="Theme" uid="uid://b7xes480rthow" path="res://Themes/runebuttontheme.tres" id="1_olvn4"]
+[ext_resource type="Texture2D" uid="uid://b0cvuq4dlfs68" path="res://Assets/Button_def.png" id="2_f76to"]
+[ext_resource type="Texture2D" uid="uid://b4xk8ww2iqlw1" path="res://Assets/check_Button_def.png" id="4_jk8ai"]
+[ext_resource type="Texture2D" uid="uid://guvqi4e0esql" path="res://Assets/X_Button_def.png" id="5_34nls"]
 
 [node name="Checkbox" type="Control" unique_id=1804629009]
 layout_mode = 3
@@ -11,13 +14,17 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 
-[node name="Button" type="Button" parent="." unique_id=438076902]
+[node name="Button" type="TextureButton" parent="." unique_id=950602735]
+custom_maximum_size = Vector2(24, 24)
 layout_mode = 1
 anchors_preset = 10
 anchor_right = 1.0
 offset_bottom = 22.0
 grow_horizontal = 2
 theme = ExtResource("1_olvn4")
-theme_override_font_sizes/font_size = 10
-text = "        "
+texture_normal = ExtResource("2_f76to")
+stretch_mode = 0
 script = ExtResource("1_exwdx")
+text_def = ExtResource("2_f76to")
+text_check = ExtResource("4_jk8ai")
+text_cross = ExtResource("5_34nls")

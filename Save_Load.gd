@@ -22,7 +22,8 @@ func save():
 		"curCoins": GlobalVars.curCoins,
 		"curLevel": GlobalVars.curLevel,
 		"curHats": hatStringArray,
-		"hatArray": GlobalVars.hatArray
+		"hatArray": GlobalVars.hatArray,
+		"streak": GlobalVars.streak
 	}
 	
 	var json_string = JSON.stringify(save_data)
@@ -62,6 +63,7 @@ func state_load():
 				if not hat in GlobalVars.curHat:
 					GlobalVars.curHat.append(hat)
 		GlobalVars.hatArray = save_data["hatArray"]
+		#GlobalVars.streak = float(save_data["streak"])
 	
 	
 	return
