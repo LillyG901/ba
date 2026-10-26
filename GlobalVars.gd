@@ -92,9 +92,9 @@ var full_alphabet = 'ᚠᚣᚭᚱᚻᛃᛉᛋᛗᛝᛮᛱ'
 
 func gen_monster_string():
 	if gen_monsters_randomly:
-		return gen_seed_m_string(DifLvL.create_dif_lvl(curLevel))
+		return DifLvL.create_dif_lvl(curLevel)
 	else:
-		return gen_seed_m_string(lvl_seed)
+		return lvl_seed
 
 
 func gen_seed_m_string (input_seed: String):

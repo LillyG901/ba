@@ -3,7 +3,7 @@ extends GridContainer
 var clause_count = 0
 
 func _ready() -> void:
-	GlobalSignals.connect("level_start", start_notepad_generation)
+	start_notepad_generation()
 
 func start_notepad_generation():
 	# create alphabet labels

@@ -1,0 +1,16 @@
+[gd_scene format=3 uid="uid://divs2h3oqky2d"]
+
+[ext_resource type="Script" uid="uid://d3gtohoche0mv" path="res://test_space.gd" id="1_e6wov"]
+[ext_resource type="Script" uid="uid://b1n5hqr5xnesf" path="res://test_button.gd" id="2_7tdle"]
+
+[node name="TestSpace" type="Node2D" unique_id=141569711]
+script = ExtResource("1_e6wov")
+
+[node name="Button" type="Button" parent="." unique_id=1872503051]
+offset_left = 154.0
+offset_top = 68.0
+offset_right = 460.0
+offset_bottom = 209.0
+text = "button
+"
+script = ExtResource("2_7tdle")

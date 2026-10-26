@@ -26,6 +26,7 @@ SatSolver="*uid://dgi6mdni8h50e"
 SaveLoad="*uid://csjywd27tlktf"
 GlobalSignals="*uid://cjno5pnvm47e0"
 DifLvL="*uid://psmuna15buw5"
+PreloadedLevels="*uid://dvh5iwsbc4vs8"
 
 [display]
 
