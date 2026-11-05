@@ -5,7 +5,9 @@ var tutorial_mode = false
 var notepad_hidden = false
 var streak = 0
 var level_created = false
-
+var campaign_mode = false
+var campaign_levels = [[17, "1|1]1|3].0|3]1|1]1|2].0|2]0|4].1|2]1|0]1|3].", [4, 4, true, "ᚭ ᚱ ᛵᚻ "]], [22, "1|0]1|3]1|2].0|4]0|3].0|5]1|5].0|1]1|3]0|4].0|2].", [5, 4, true, "ᛵᚭ ᚱ ᛵᚻ ᛃ "]], [10, "0|1]1|1].1|0].1|0]0|0].0|3].0|2]0|1]1|3].", [5, 12, false, "ᚠ ᛵᚣ ᛵᚱ "]], [14, "1|1]1|3]0|2].0|1]1|3].1|1]1|2].1|1].", [4, 2, true, "ᚣ ᚱ "]], [21, "0|4]0|1].1|3]0|2]1|0].0|5]0|4]1|1].0|0]1|0]1|5].", [4, 2, true, "ᚠ ᛵᚻ "]]]
+var played_levels = []
 
 var spell = ""
 var spellMap = { "A": 0, "~A": 0, 

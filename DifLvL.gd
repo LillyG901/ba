@@ -35,11 +35,10 @@ var reps = 100
 
 func level_and_dif(difficulty: int):
 	var level = create_dif_lvl(difficulty)
-	var dif = eval_lvl(level)
-	
-	return [level, dif]
+	var specs = [GlobalVars.monCount, GlobalVars.max_spell_length, GlobalVars.spell_limit, SatSolver.SAT_assignment]
+	return [level, cur_difficulty, specs]
 
-
+var cur_difficulty = 0
 # level creator
 func create_dif_lvl(difficulty: int) -> String:
 	var lvl_alph = GlobalVars.full_alphabet.substr(0, (int(difficulty/5) + 1)%12 + 1)
@@ -97,6 +96,9 @@ func create_dif_lvl(difficulty: int) -> String:
 
 	#print("It took "+ str(it) + " mutations to generate this level: " + lvl_str)
 	#print("It has difficulty: "+ str(cur_dif) + ". It should have had: " + str(difficulty))
+	#print(cur_indiv_scores)
+	
+	cur_difficulty = cur_dif
 	
 	GlobalVars.monCount = best_mon_count
 	
@@ -106,6 +108,7 @@ func create_dif_lvl(difficulty: int) -> String:
 	SatSolver.SAT_assignment = best_shortest_solution
 	reset_vars()
 	GlobalVars.level_created = true
+	
 	
 	return lvl_str
 

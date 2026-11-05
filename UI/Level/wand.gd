@@ -43,30 +43,30 @@ func win():
 		var display = get_node("/root/WinScreen/Label")
 		display.text = "You won!"
 		#add points/coins/level ups
-		
-		if GlobalVars.streak == 0:
-			GlobalVars.streak += 1
-		else:
-			GlobalVars.streak += 0.1
-		
-		
-		GlobalVars.pointTotal += GlobalVars.star_count*10*GlobalVars.streak + 10
-		GlobalVars.curCoins += GlobalVars.star_count 
-
-		if(GlobalVars.pointTotal >= GlobalVars.points_for_lvl_up):
-			GlobalVars.level_up()
+		if !GlobalVars.campaign_mode:
+			if GlobalVars.streak == 0:
+				GlobalVars.streak += 1
+			else:
+				GlobalVars.streak += 0.1
+			
+			GlobalVars.pointTotal += GlobalVars.star_count*10*GlobalVars.streak + 10
+			GlobalVars.curCoins += GlobalVars.star_count 
+			if(GlobalVars.pointTotal >= GlobalVars.points_for_lvl_up):
+				GlobalVars.level_up()
 
 func lose():
 	#show user result
 	GlobalVars.won = false
 	if !GlobalVars.tutorial_mode:
-		GlobalVars.streak = 0
+		if !GlobalVars.campaign_mode:
+			GlobalVars.streak = 0
 		var display = get_node("/root/WinScreen/Label")
 		display.text = "You lost!"
-		var assignment_display = get_node("/root/WinScreen/Sat_assignment")
-		assignment_display.text = "A successful spell could have looked like this:\n" + SatSolver.SAT_assignment
-		#remove points/coins
-		GlobalVars.pointTotal -= 10
+		if !GlobalVars.campaign_mode:
+			var assignment_display = get_node("/root/WinScreen/Sat_assignment")
+			assignment_display.text = "A successful spell could have looked like this:\n" + SatSolver.SAT_assignment
+			#remove points/coins
+			GlobalVars.pointTotal -= 10
 		
-		if(GlobalVars.pointTotal < GlobalVars.last_lvl_points):
-			GlobalVars.level_down()
+			if(GlobalVars.pointTotal < GlobalVars.last_lvl_points):
+				GlobalVars.level_down()

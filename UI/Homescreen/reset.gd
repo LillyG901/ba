@@ -5,7 +5,6 @@ func _pressed() -> void:
 	GlobalVars.curLevel = 1
 	GlobalVars.pointTotal = 0
 	GlobalVars.points_for_lvl_up = 100
-	GlobalVars.points_for_lvl_down = 0
 	GlobalVars.last_lvl_points = 0
 	GlobalVars.curHat = [null]
 	GlobalVars.hatArray = '0000'
@@ -14,4 +13,4 @@ func _pressed() -> void:
 
 
 func _on_text_edit_enable_reset() -> void:
-	self.show()
+	self.visible = !self.visible

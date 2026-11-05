@@ -19,7 +19,6 @@ func process_cheat():
 	elif (input[0] == "enable"):
 		if input[1] == "campaign":
 			enable_campaign()
-			self.placeholder_text = "Done :) Enter another or don't"
 		elif input[1] == "reset":
 			enable_reset.emit()
 			self.placeholder_text = "Done :) Enter another or don't"
@@ -30,7 +29,8 @@ func process_cheat():
 	self.text = ""
 	
 func enable_campaign():
-		return
+	GlobalVars.campaign_mode = !GlobalVars.campaign_mode
+	self.placeholder_text = "Done :) Enter another or don't" + " [Campaign? " + str(GlobalVars.campaign_mode) + "]"
 
 signal enable_reset
 
