@@ -94,7 +94,7 @@ autowrap_mode = 3
 [node name="nr" type="Label" parent="PanelContainer/MarginContainer/VBoxContainer" unique_id=150912913]
 layout_mode = 2
 theme_override_font_sizes/font_size = 12
-text = "1/16"
+text = "1/20"
 horizontal_alignment = 1
 
 [node name="MarginContainer2" type="MarginContainer" parent="PanelContainer/MarginContainer/VBoxContainer" unique_id=2096795671]
@@ -119,10 +119,10 @@ highlight = NodePath("../../../../../highlight")
 
 [node name="highlight" type="Panel" parent="." unique_id=2007105062]
 visible = false
-offset_left = 449.0
-offset_top = 510.0
-offset_right = 706.0
-offset_bottom = 541.0
+offset_left = 189.0
+offset_top = 542.0
+offset_right = 204.0
+offset_bottom = 564.0
 theme_override_styles/panel = SubResource("StyleBoxFlat_bf0ju")
 
 [node name="Win-Popup" type="Panel" parent="." unique_id=1277743274 node_paths=PackedStringArray("textbox", "highlight")]

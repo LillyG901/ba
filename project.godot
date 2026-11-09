@@ -14,7 +14,7 @@ compatibility/default_parent_skeleton_in_mesh_instance_3d=true
 
 [application]
 
-config/name="BA"
+config/name="deSATurate"
 run/main_scene="uid://eea6vc2nlppt"
 config/features=PackedStringArray("4.7", "Mobile")
 config/icon="uid://xaxfekf3wa2b"
