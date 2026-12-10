@@ -8,6 +8,7 @@
 [ext_resource type="Texture2D" uid="uid://bnncroxfc1qrb" path="res://Assets/Schleim_death.png" id="6_3tcyu"]
 [ext_resource type="Texture2D" uid="uid://cpin2epty0nf2" path="res://Assets/GrasUnterSchleim.png" id="6_j8or5"]
 [ext_resource type="Script" uid="uid://b880jnfr6k0q8" path="res://Monster/gras.gd" id="7_d4w5c"]
+[ext_resource type="FontFile" uid="uid://b4xx6a66ygpvf" path="res://Fonts/NotoSansRunic-Regular.ttf" id="9_fd35i"]
 
 [sub_resource type="Animation" id="Animation_h3emb"]
 length = 0.001
@@ -314,6 +315,7 @@ offset_right = 63.0
 offset_bottom = 61.0
 theme_override_colors/default_color = Color(1, 1, 1, 1)
 theme_override_colors/font_shadow_color = Color(0, 0, 0, 1)
+theme_override_fonts/normal_font = ExtResource("9_fd35i")
 theme_override_font_sizes/normal_font_size = 26
 bbcode_enabled = true
 text = "~A ~B ~C"

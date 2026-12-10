@@ -7,34 +7,31 @@ var test_seed = "1|5]0|11]1|11].1|3].0|10]1|1].0|2].1|6]0|6]1|1].0|9]1|5].1|9].1
 func _ready() -> void:
 	
 	#var levelS = PreloadedLevels.fill_level_bank()
-	for i in range(5):
-		var mons = 0
-		var lvl = ""
-		var j = 0
-		while mons > 6 or mons < 4:
-			j = randi_range(10, 28)
-			var lvl_list = PreloadedLevels.preloaded_level_bank[str(j)]
-			var k = randi()%len(lvl_list)
-			lvl = lvl_list[k]
-			mons = lvl[1][0]
-		print(str(lvl) + " level " + str(j))
+	#for i in range(5):
+		#var mons = 0
+		#var lvl = ""
+		#var j = 0
+		#while mons > 6 or mons < 4:
+			#j = randi_range(10, 28)
+			#var lvl_list = PreloadedLevels.preloaded_level_bank[str(j)]
+			#var k = randi()%len(lvl_list)
+			#lvl = lvl_list[k]
+			#mons = lvl[1][0]
+		#print(str(lvl) + " level " + str(j))
 	#for level in levelS:
 		#print("this is level " + str(level))
 		#print(levelS[level])
 		#print("-----------------------------------------")
 	
-	print("All done :D")
+	var levelS = PreloadedLevels.fill_level_bank()
 	
-	'var lvl_alph = GlobalVars.full_alphabet.substr(0, (int(50/5) + 1)%12 + 1)
-	GlobalVars.alphabet = lvl_alph
-	for i in range(10):
-		print(remix_glyphs(test_seed))
-		var rand = randi()%50 + 1
-		
-		print("this would be level " + str(rand))
-	return'
+	PreloadedLevels.load_preload_level_bank()
+	
+	print(PreloadedLevels.preloaded_level_bank)
+	
+	return
 
-func remix_glyphs(lvl: String):
+func remix_glyphs(lvl: String, solution: String):
 	var nums = []
 	var remix_map = {}
 	for i in range(len(GlobalVars.alphabet)):
@@ -63,4 +60,14 @@ func remix_glyphs(lvl: String):
 			new_lvl_string += glyph_split[0] + "|" + str(remix_map[remixed_glyph]) + "]"
 		new_lvl_string += "."
 	
-	return new_lvl_string
+	var new_solution = ""
+	
+	for glyph in solution:
+		if glyph == "" or glyph == " " or glyph == "ᛵ":
+			new_solution += glyph
+		else:
+			var num = GlobalVars.alphabet.find(glyph)
+			var remix_glyph = remix_map[num]
+			new_solution += GlobalVars.alphabet[remix_glyph]
+	
+	return [SatSolver.convert_seed_to_formula(new_lvl_string, SatSolver.form_display), new_solution]

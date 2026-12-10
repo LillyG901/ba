@@ -7,6 +7,7 @@
 [ext_resource type="PackedScene" uid="uid://c76d0i43wkbo2" path="res://Level End/Win-Screen.tscn" id="2_p01ln"]
 [ext_resource type="Texture2D" uid="uid://bsa1f11m53qo3" path="res://Assets/Wand_Button_hov.png" id="2_yjt7i"]
 [ext_resource type="Texture2D" uid="uid://cdh31ill0grpl" path="res://Assets/Wand_Button_def.png" id="3_70bp7"]
+[ext_resource type="FontFile" uid="uid://b4xx6a66ygpvf" path="res://Fonts/NotoSansRunic-Regular.ttf" id="3_kegrn"]
 [ext_resource type="Texture2D" uid="uid://br3jn7v6kkfq2" path="res://Assets/Wand_Button_pre.png" id="4_321o5"]
 [ext_resource type="Script" uid="uid://bps4nrpdi6d35" path="res://Level End/main_menu_button.gd" id="4_kshp3"]
 [ext_resource type="Script" uid="uid://q3ipsod3sqea" path="res://UI/Homescreen/quit.gd" id="5_xg0rp"]
@@ -116,6 +117,7 @@ layout_mode = 0
 offset_right = 230.0
 offset_bottom = 90.0
 theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_fonts/font = ExtResource("3_kegrn")
 theme_override_font_sizes/font_size = 29
 horizontal_alignment = 1
 autowrap_mode = 2
